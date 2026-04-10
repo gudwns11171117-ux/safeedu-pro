@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SafeEdu Pro — 업종별 법정 안전교육 검색 시스템</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <!-- 네비게이션 -->
+    <nav class="nav-bar">
+        <div class="nav-inner">
+            <div class="nav-logo">
+                <div class="logo-icon">
+                    <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+                        <rect width="28" height="28" rx="6" fill="#2563EB"/>
+                        <path d="M14 6L7 10v8l7 4 7-4v-8l-7-4z" stroke="white" stroke-width="1.5" fill="none"/>
+                        <path d="M14 14v8M7 10l7 4 7-4" stroke="white" stroke-width="1.5"/>
+                        <circle cx="14" cy="11" r="2" fill="white"/>
+                    </svg>
+                </div>
+                <div>
+                    <span class="logo-text">SafeEdu <span class="logo-accent">Pro</span></span>
+                    <span class="logo-sub">법정 안전교육 검색 시스템</span>
+                </div>
+            </div>
+            <div class="nav-actions">
+                <span class="nav-badge">v1.0</span>
+                <a href="https://www.law.go.kr" target="_blank" class="nav-link">국가법령정보센터 ↗</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 히어로 섹션 -->
+    <section id="hero-section" class="hero">
+        <div class="hero-inner">
+            <div class="hero-content">
+                <div class="hero-chip">산업안전보건법 기반</div>
+                <h1 class="hero-title">우리 사업장에 필요한<br><span class="hero-highlight">법정 안전교육</span>을 검색하세요</h1>
+                <p class="hero-desc">업종, 사업장 규모, 취급 물질에 따라 의무적으로 이수해야 하는 안전교육을 정확하게 안내합니다. 산업안전보건법 외 6개 주요 법령을 종합 분석합니다.</p>
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <span class="stat-num">7</span>
+                        <span class="stat-label">분석 법령</span>
+                    </div>
+                    <div class="stat-divider"></div>
+                    <div class="stat-item">
+                        <span class="stat-num">20+</span>
+                        <span class="stat-label">교육 항목</span>
+                    </div>
+                    <div class="stat-divider"></div>
+                    <div class="stat-item">
+                        <span class="stat-num">40+</span>
+                        <span class="stat-label">업종 분류</span>
+                    </div>
+                </div>
+                <button class="hero-cta" onclick="startSearch()">검색 시작하기</button>
+            </div>
+            <div class="hero-visual">
+                <div class="hero-card-stack">
+                    <div class="hero-float-card c1">
+                        <div class="hfc-icon">📋</div>
+                        <div class="hfc-text">산업안전보건법</div>
+                    </div>
+                    <div class="hero-float-card c2">
+                        <div class="hfc-icon">🧪</div>
+                        <div class="hfc-text">화학물질관리법</div>
+                    </div>
+                    <div class="hero-float-card c3">
+                        <div class="hfc-icon">🔥</div>
+                        <div class="hfc-text">화재예방법</div>
+                    </div>
+                    <div class="hero-float-card c4">
+                        <div class="hfc-icon">🏗️</div>
+                        <div class="hfc-text">건설기술진흥법</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 메인 검색 영역 -->
+    <main id="search-area" class="main-area hidden">
+        <div class="main-inner">
+            <!-- 프로그레스 바 -->
+            <div class="progress-bar-container">
+                <div class="progress-track">
+                    <div class="progress-fill" id="progress-fill"></div>
+                </div>
+                <div class="progress-steps">
+                    <div class="p-step active" data-step="1">
+                        <div class="p-step-dot"><span>1</span></div>
+                        <div class="p-step-info">
+                            <span class="p-step-title">업종 선택</span>
+                            <span class="p-step-desc">사업장 업종 분류</span>
+                        </div>
+                    </div>
+                    <div class="p-step" data-step="2">
+                        <div class="p-step-dot"><span>2</span></div>
+                        <div class="p-step-info">
+                            <span class="p-step-title">사업장 규모</span>
+                            <span class="p-step-desc">상시근로자 수</span>
+                        </div>
+                    </div>
+                    <div class="p-step" data-step="3">
+                        <div class="p-step-dot"><span>3</span></div>
+                        <div class="p-step-info">
+                            <span class="p-step-title">추가 조건</span>
+                            <span class="p-step-desc">취급 물질 등</span>
+                        </div>
+                    </div>
+                    <div class="p-step" data-step="4">
+                        <div class="p-step-dot"><span>4</span></div>
+                        <div class="p-step-info">
+                            <span class="p-step-title">분석 결과</span>
+                            <span class="p-step-desc">맞춤 교육 목록</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 1: 업종 선택 -->
+            <section id="step-1" class="step-panel">
+                <div class="panel-card">
+                    <div class="panel-header">
+                        <div>
+                            <h2 class="panel-title">업종을 선택해주세요</h2>
+                            <p class="panel-desc">사업장의 업종 대분류를 선택한 후, 해당하는 소분류를 선택해주세요.</p>
+                        </div>
+                    </div>
+                    <div class="panel-body">
+                        <label class="field-label">대분류 업종</label>
+                        <div id="main-categories" class="card-grid cols-4"></div>
+
+                        <div id="sub-category-section" class="hidden fade-in">
+                            <div class="section-divider"></div>
+                            <label class="field-label">소분류 업종 <span class="field-hint">— 해당하는 세부 업종을 선택하세요</span></label>
+                            <div id="sub-categories" class="card-grid cols-3"></div>
+                        </div>
+                    </div>
+                    <div class="panel-footer">
+                        <div></div>
+                        <button id="btn-step1-next" class="btn btn-primary hidden" onclick="goToStep(2)">
+                            다음 단계
+                            <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M6 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Step 2: 사원수 -->
+            <section id="step-2" class="step-panel hidden">
+                <div class="panel-card">
+                    <div class="panel-header">
+                        <div>
+                            <h2 class="panel-title">상시근로자 수를 선택해주세요</h2>
+                            <p class="panel-desc">사업장에 상시 근무하는 근로자 수에 따라 적용되는 교육이 달라집니다.</p>
+                        </div>
+                    </div>
+                    <div class="panel-body">
+                        <div id="employee-ranges" class="card-grid cols-4"></div>
+                        <div class="info-callout">
+                            <div class="callout-icon">ℹ️</div>
+                            <div>
+                                <strong>참고:</strong> 5인 미만 사업장은 산업안전보건법상 안전보건교육이 면제됩니다.
+                                50인 이상은 안전·보건관리자 선임 의무가 추가됩니다.
+                            </div>
+                        </div>
+                    </div>
+                    <div class="panel-footer">
+                        <button class="btn btn-ghost" onclick="goToStep(1)">
+                            <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M10 4l-4 4 4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                            이전
+                        </button>
+                        <button id="btn-step2-next" class="btn btn-primary hidden" onclick="goToStep(3)">
+                            다음 단계
+                            <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M6 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Step 3: 추가조건 -->
+            <section id="step-3" class="step-panel hidden">
+                <div class="panel-card">
+                    <div class="panel-header">
+                        <div>
+                            <h2 class="panel-title">추가 해당 조건을 선택해주세요</h2>
+                            <p class="panel-desc">사업장에서 취급하는 물질이나 시설 특성에 따라 추가 교육이 필요합니다. 해당 사항이 없으면 바로 검색하세요.</p>
+                        </div>
+                    </div>
+                    <div class="panel-body">
+                        <div id="conditions-list" class="conditions-grid"></div>
+                    </div>
+                    <div class="panel-footer">
+                        <button class="btn btn-ghost" onclick="goToStep(2)">
+                            <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M10 4l-4 4 4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                            이전
+                        </button>
+                        <button class="btn btn-primary btn-lg" onclick="doSearch()">
+                            <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><circle cx="7.5" cy="7.5" r="5" stroke="currentColor" stroke-width="2"/><path d="M11.5 11.5L16 16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                            교육 검색하기
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Step 4: 결과 -->
+            <section id="step-4" class="step-panel hidden">
+                <div class="panel-card">
+                    <div class="panel-header">
+                        <div>
+                            <h2 class="panel-title">분석 결과</h2>
+                            <p class="panel-desc">사업장 조건에 따라 의무적으로 이수해야 하는 안전교육 목록입니다.</p>
+                        </div>
+                        <button class="btn btn-outline" onclick="startSearch()">
+                            <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2 8a6 6 0 0111.46-2.46" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M14 8a6 6 0 01-11.46 2.46" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M13 2v4h-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                            다시 검색
+                        </button>
+                    </div>
+                </div>
+
+                <div id="search-summary" class="summary-banner"></div>
+
+                <!-- 다운로드 버튼 -->
+                <div id="download-section" class="download-bar hidden">
+                    <div class="download-info">
+                        <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M10 3v10m0 0l-3.5-3.5M10 13l3.5-3.5M3 17h14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        <span>분석 결과를 문서로 다운로드하세요</span>
+                    </div>
+                    <div class="download-buttons">
+                        <button class="btn btn-download pdf" onclick="downloadDocument('pdf')">
+                            <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><rect x="2" y="1" width="14" height="16" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M5 6h8M5 9h8M5 12h5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                            PDF 다운로드
+                        </button>
+                        <button class="btn btn-download hwpx" onclick="downloadDocument('hwpx')">
+                            <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><rect x="2" y="1" width="14" height="16" rx="2" stroke="currentColor" stroke-width="1.5"/><text x="9" y="12" font-size="7" font-weight="bold" fill="currentColor" text-anchor="middle">한</text></svg>
+                            한글(HWPX) 다운로드
+                        </button>
+                    </div>
+                </div>
+
+                <div id="results-container"></div>
+
+            </section>
+        </div>
+    </main>
+
+    <!-- 푸터 -->
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <div class="footer-left">
+                <div class="footer-logo">SafeEdu Pro</div>
+                <p class="footer-copy">본 시스템의 정보는 참고용이며, 정확한 법령 내용은 국가법령정보센터에서 반드시 확인하시기 바랍니다.</p>
+            </div>
+            <div class="footer-right">
+                <div class="footer-meta">
+                    <span>데이터 기준일: <strong id="footer-date">2026-04-10</strong></span>
+                    <span>법령 출처: <a href="https://www.law.go.kr" target="_blank">law.go.kr</a></span>
+                </div>
+                <p class="footer-disclaimer">법령 개정 시 내용이 변경될 수 있습니다. 법적 효력이 있는 정보가 아닙니다.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="/static/js/app.js"></script>
+</body>
+</html>

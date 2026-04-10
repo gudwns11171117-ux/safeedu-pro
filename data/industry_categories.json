@@ -1,0 +1,93 @@
+{
+  "categories": [
+    {
+      "id": "manufacturing",
+      "name": "제조업",
+      "subcategories": [
+        {"id": "mfg_chemical", "name": "화학제품 제조업", "conditions": ["hazardous_chemical"]},
+        {"id": "mfg_metal", "name": "금속 제조·가공업", "conditions": []},
+        {"id": "mfg_machinery", "name": "기계·장비 제조업", "conditions": []},
+        {"id": "mfg_electronics", "name": "전자·반도체 제조업", "conditions": ["hazardous_chemical"]},
+        {"id": "mfg_food", "name": "식품 제조업", "conditions": ["food_business"]},
+        {"id": "mfg_textile", "name": "섬유·의류 제조업", "conditions": []},
+        {"id": "mfg_wood", "name": "목재·가구 제조업", "conditions": []},
+        {"id": "mfg_rubber", "name": "고무·플라스틱 제조업", "conditions": []},
+        {"id": "mfg_pharma", "name": "의약품 제조업", "conditions": ["hazardous_chemical"]},
+        {"id": "mfg_petroleum", "name": "석유·석탄 제조업", "conditions": ["hazardous_chemical", "dangerous_goods"]},
+        {"id": "mfg_other", "name": "기타 제조업", "conditions": []}
+      ]
+    },
+    {
+      "id": "construction",
+      "name": "건설업",
+      "subcategories": [
+        {"id": "con_general", "name": "종합건설업", "conditions": ["construction_site"]},
+        {"id": "con_specialty", "name": "전문건설업", "conditions": ["construction_site"]},
+        {"id": "con_electrical", "name": "전기·통신공사업", "conditions": ["construction_site"]},
+        {"id": "con_interior", "name": "실내건축업", "conditions": ["construction_site"]},
+        {"id": "con_demolition", "name": "해체·철거업", "conditions": ["construction_site"]}
+      ]
+    },
+    {
+      "id": "service",
+      "name": "서비스업",
+      "subcategories": [
+        {"id": "svc_restaurant", "name": "음식점업", "conditions": ["food_business", "multi_use"]},
+        {"id": "svc_accommodation", "name": "숙박업", "conditions": ["multi_use"]},
+        {"id": "svc_retail", "name": "도·소매업", "conditions": []},
+        {"id": "svc_education", "name": "교육서비스업", "conditions": []},
+        {"id": "svc_entertainment", "name": "오락·여가서비스업", "conditions": ["multi_use"]},
+        {"id": "svc_cleaning", "name": "건물청소·경비업", "conditions": []},
+        {"id": "svc_logistics", "name": "운수·물류업", "conditions": []},
+        {"id": "svc_it", "name": "정보통신·IT업", "conditions": []},
+        {"id": "svc_finance", "name": "금융·보험업", "conditions": []},
+        {"id": "svc_beauty", "name": "미용·세탁업", "conditions": ["multi_use"]}
+      ]
+    },
+    {
+      "id": "healthcare",
+      "name": "의료·보건업",
+      "subcategories": [
+        {"id": "hc_hospital", "name": "병원", "conditions": ["medical_facility"]},
+        {"id": "hc_clinic", "name": "의원·치과·한의원", "conditions": ["medical_facility"]},
+        {"id": "hc_pharmacy", "name": "약국", "conditions": []},
+        {"id": "hc_nursing", "name": "요양·돌봄시설", "conditions": ["medical_facility"]},
+        {"id": "hc_lab", "name": "의료검사기관", "conditions": ["medical_facility"]}
+      ]
+    },
+    {
+      "id": "energy",
+      "name": "에너지·환경업",
+      "subcategories": [
+        {"id": "eng_gas_station", "name": "주유소·가스충전소", "conditions": ["dangerous_goods"]},
+        {"id": "eng_power", "name": "발전·전기업", "conditions": []},
+        {"id": "eng_waste", "name": "폐기물 처리업", "conditions": ["hazardous_chemical"]},
+        {"id": "eng_water", "name": "상·하수도업", "conditions": []}
+      ]
+    },
+    {
+      "id": "agriculture",
+      "name": "농림어업",
+      "subcategories": [
+        {"id": "agr_farming", "name": "농업·축산업", "conditions": []},
+        {"id": "agr_forestry", "name": "임업", "conditions": []},
+        {"id": "agr_fishing", "name": "어업", "conditions": []}
+      ]
+    },
+    {
+      "id": "mining",
+      "name": "광업",
+      "subcategories": [
+        {"id": "min_general", "name": "광업 일반", "conditions": []}
+      ]
+    }
+  ],
+  "conditions": {
+    "hazardous_chemical": {"name": "유해화학물질 취급", "description": "유해화학물질을 취급·저장·운반하는 사업장"},
+    "dangerous_goods": {"name": "위험물 저장·취급", "description": "위험물안전관리법상 위험물을 저장·취급하는 사업장"},
+    "construction_site": {"name": "건설현장 운영", "description": "건설공사 현장을 운영하는 사업장"},
+    "food_business": {"name": "식품 제조·판매", "description": "식품위생법상 영업허가·신고 대상 사업장"},
+    "medical_facility": {"name": "의료기관", "description": "의료법상 의료기관에 해당하는 시설"},
+    "multi_use": {"name": "다중이용업소", "description": "다중이용업소의 안전관리에 관한 특별법 대상"}
+  }
+}
