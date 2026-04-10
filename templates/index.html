@@ -7,8 +7,32 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/static/css/style.css">
+    <style>
+        /* 로딩 화면 - 인라인이라 CSS 파일 없이도 표시됨 */
+        #app-loader {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(135deg, #0F172A 0%, #1E293B 100%);
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            z-index: 99999; transition: opacity 0.5s;
+        }
+        #app-loader.fade-out { opacity: 0; pointer-events: none; }
+        .loader-logo { font-size: 28px; font-weight: 800; color: white; margin-bottom: 8px; font-family: 'Noto Sans KR', sans-serif; }
+        .loader-logo span { color: #60A5FA; }
+        .loader-text { font-size: 14px; color: #94A3B8; margin-bottom: 32px; font-family: 'Noto Sans KR', sans-serif; }
+        .loader-spinner { width: 40px; height: 40px; border: 3px solid #334155; border-top-color: #3B82F6; border-radius: 50%; animation: ldrspin 0.8s linear infinite; }
+        @keyframes ldrspin { to { transform: rotate(360deg); } }
+        .loader-hint { font-size: 12px; color: #475569; margin-top: 24px; font-family: 'Noto Sans KR', sans-serif; }
+    </style>
 </head>
 <body>
+    <!-- 로딩 화면 (서버 깨어나는 동안 표시) -->
+    <div id="app-loader">
+        <div class="loader-logo">SafeEdu <span>Pro</span></div>
+        <div class="loader-text">업종별 법정 안전교육 검색 시스템</div>
+        <div class="loader-spinner"></div>
+        <div class="loader-hint">서버를 준비하고 있습니다. 잠시만 기다려주세요...</div>
+    </div>
+
     <!-- 네비게이션 -->
     <nav class="nav-bar">
         <div class="nav-inner">
@@ -266,5 +290,22 @@
     </footer>
 
     <script src="/static/js/app.js"></script>
+    <script>
+        // CSS 로드 완료 확인 후 로딩 화면 제거
+        function hideLoader() {
+            var loader = document.getElementById('app-loader');
+            if (loader) { loader.classList.add('fade-out'); setTimeout(function(){ loader.remove(); }, 600); }
+        }
+        // CSS가 로드됐는지 확인 (nav-bar 스타일이 적용됐으면 로드된 것)
+        function checkCSS() {
+            var nav = document.querySelector('.nav-bar');
+            if (nav && getComputedStyle(nav).position === 'sticky') { hideLoader(); }
+            else { setTimeout(checkCSS, 300); }
+        }
+        if (document.readyState === 'complete') { checkCSS(); }
+        else { window.addEventListener('load', checkCSS); }
+        // 최대 10초 후에는 무조건 제거
+        setTimeout(hideLoader, 10000);
+    </script>
 </body>
 </html>
