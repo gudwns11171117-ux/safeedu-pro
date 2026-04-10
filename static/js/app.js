@@ -360,7 +360,10 @@ function renderEducationCard(edu) {
                     <span>${edu.notes}</span>
                 </div>
             ` : ''}
-            <div class="result-meta">마지막 확인일: ${edu.last_checked || '-'}</div>
+            <div class="result-card-footer">
+                <div class="result-meta">마지막 확인일: ${edu.last_checked || '-'}</div>
+                <a href="${edu.law_url || '#'}" target="_blank" class="btn-law-link">법령 원문 확인 ↗</a>
+            </div>
         </div>
     `;
 }

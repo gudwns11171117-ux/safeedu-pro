@@ -23,7 +23,7 @@
       "subcategories": [
         {"id": "con_general", "name": "종합건설업", "conditions": ["construction_site"]},
         {"id": "con_specialty", "name": "전문건설업", "conditions": ["construction_site"]},
-        {"id": "con_electrical", "name": "전기·통신공사업", "conditions": ["construction_site"]},
+        {"id": "con_electrical", "name": "전기·통신공사업", "conditions": ["construction_site", "electrical_work"]},
         {"id": "con_interior", "name": "실내건축업", "conditions": ["construction_site"]},
         {"id": "con_demolition", "name": "해체·철거업", "conditions": ["construction_site"]}
       ]
@@ -41,7 +41,8 @@
         {"id": "svc_logistics", "name": "운수·물류업", "conditions": []},
         {"id": "svc_it", "name": "정보통신·IT업", "conditions": []},
         {"id": "svc_finance", "name": "금융·보험업", "conditions": []},
-        {"id": "svc_beauty", "name": "미용·세탁업", "conditions": ["multi_use"]}
+        {"id": "svc_beauty", "name": "미용·세탁업", "conditions": ["multi_use"]},
+        {"id": "svc_gas", "name": "가스 판매·사용업", "conditions": ["high_pressure_gas"]}
       ]
     },
     {
@@ -59,10 +60,20 @@
       "id": "energy",
       "name": "에너지·환경업",
       "subcategories": [
-        {"id": "eng_gas_station", "name": "주유소·가스충전소", "conditions": ["dangerous_goods"]},
-        {"id": "eng_power", "name": "발전·전기업", "conditions": []},
+        {"id": "eng_gas_station", "name": "주유소·가스충전소", "conditions": ["dangerous_goods", "high_pressure_gas"]},
+        {"id": "eng_power", "name": "발전·전기업", "conditions": ["electrical_work"]},
         {"id": "eng_waste", "name": "폐기물 처리업", "conditions": ["hazardous_chemical"]},
         {"id": "eng_water", "name": "상·하수도업", "conditions": []}
+      ]
+    },
+    {
+      "id": "facility",
+      "name": "시설·건물 관리업",
+      "subcategories": [
+        {"id": "fac_building", "name": "건물관리·시설관리업", "conditions": []},
+        {"id": "fac_elevator", "name": "승강기 관리업", "conditions": ["elevator_facility"]},
+        {"id": "fac_parking", "name": "주차장 운영업", "conditions": []},
+        {"id": "fac_large_building", "name": "대형건물 관리 (11층 이상)", "conditions": ["high_rise_building"]}
       ]
     },
     {
@@ -86,8 +97,16 @@
     "hazardous_chemical": {"name": "유해화학물질 취급", "description": "유해화학물질을 취급·저장·운반하는 사업장"},
     "dangerous_goods": {"name": "위험물 저장·취급", "description": "위험물안전관리법상 위험물을 저장·취급하는 사업장"},
     "construction_site": {"name": "건설현장 운영", "description": "건설공사 현장을 운영하는 사업장"},
+    "construction_120": {"name": "공사금액 120억 이상 (토목 150억)", "description": "공사금액 120억 이상(토목공사 150억 이상) 건설현장"},
+    "construction_50": {"name": "공사금액 50억 이상", "description": "공사금액 50억 이상 건설현장 (안전보건조정자 선임 대상)"},
+    "construction_1": {"name": "공사금액 1억 이상", "description": "공사금액 1억 이상 건설현장 (산재예방 안전보건대장 작성 대상)"},
     "food_business": {"name": "식품 제조·판매", "description": "식품위생법상 영업허가·신고 대상 사업장"},
     "medical_facility": {"name": "의료기관", "description": "의료법상 의료기관에 해당하는 시설"},
-    "multi_use": {"name": "다중이용업소", "description": "다중이용업소의 안전관리에 관한 특별법 대상"}
+    "multi_use": {"name": "다중이용업소", "description": "다중이용업소의 안전관리에 관한 특별법 대상 (음식점, PC방, 노래방 등)"},
+    "high_rise_building": {"name": "고층 건물 (11층 이상)", "description": "11층 이상 또는 연면적 1만㎡ 이상 건축물"},
+    "electrical_work": {"name": "전기설비 운영·공사", "description": "전기안전관리법상 전기설비를 설치·운영하는 사업장"},
+    "high_pressure_gas": {"name": "고압가스 취급", "description": "고압가스안전관리법상 고압가스를 제조·저장·판매하는 사업장"},
+    "elevator_facility": {"name": "승강기 설치·관리", "description": "승강기안전관리법상 승강기를 설치·관리하는 사업장"},
+    "serious_accident": {"name": "중대재해처벌법 대상", "description": "상시근로자 5인 이상 사업장 또는 공중이용시설 (중대재해처벌법 적용)"}
   }
 }

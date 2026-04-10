@@ -956,11 +956,34 @@ body {
     gap: 8px;
 }
 
+.result-card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px solid var(--gray-100);
+}
+
 .result-meta {
-    margin-top: 10px;
     font-size: 11px;
     color: var(--gray-400);
-    text-align: right;
+}
+
+.btn-law-link {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--primary);
+    text-decoration: none;
+    padding: 4px 12px;
+    border: 1px solid var(--primary-200);
+    border-radius: var(--radius-sm);
+    transition: all var(--transition);
+}
+
+.btn-law-link:hover {
+    background: var(--primary-50);
+    border-color: var(--primary);
 }
 
 /* ── Empty State ── */
