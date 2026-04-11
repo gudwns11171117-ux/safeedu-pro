@@ -41,7 +41,9 @@ def api_search():
     employee_count = data.get('employee_count', 1)
     conditions = data.get('conditions', [])
 
-    results = search_educations(industry_id, employee_count, conditions)
+    detail_values = data.get('detail_values', {})
+
+    results = search_educations(industry_id, employee_count, conditions, detail_values)
     return jsonify({
         'count': len(results),
         'educations': results,

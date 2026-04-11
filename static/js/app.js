@@ -11,6 +11,7 @@ const state = {
     selectedEmployeeCount: null,
     selectedConditions: [],
     autoConditions: [],
+    detailValues: {},
     lastSearchResults: null,
     lastSearchInfo: null,
 };
@@ -49,20 +50,16 @@ function startSearch() {
 
 // ── Step Navigation ──
 function goToStep(step) {
-    // Hide all steps, show target
     document.querySelectorAll('.step-panel').forEach(s => s.classList.add('hidden'));
     const target = document.getElementById(`step-${step}`);
     target.classList.remove('hidden');
-    // Re-trigger animation
     target.style.animation = 'none';
-    target.offsetHeight; // force reflow
+    target.offsetHeight;
     target.style.animation = '';
 
-    // Update progress bar
     const fill = document.getElementById('progress-fill');
     fill.style.width = `${step * 25}%`;
 
-    // Update step indicators
     document.querySelectorAll('.p-step').forEach(s => {
         const sStep = parseInt(s.dataset.step);
         s.classList.remove('active', 'completed');
@@ -70,9 +67,8 @@ function goToStep(step) {
         else if (sStep < step) s.classList.add('completed');
     });
 
-    // Render content for specific steps
     if (step === 1) renderMainCategories();
-    if (step === 2) renderEmployeeRanges();
+    if (step === 2) renderStep2();
     if (step === 3) renderConditions();
 
     window.scrollTo({ top: 200, behavior: 'smooth' });
@@ -89,12 +85,8 @@ function renderMainCategories() {
         </div>
     `).join('');
 
-    // Restore subcategories if already selected
     if (state.selectedMainCategory) {
         showSubCategories(state.selectedMainCategory);
-    }
-    // Show next button if already selected
-    if (state.selectedMainCategory) {
         document.getElementById('btn-step1-next').classList.remove('hidden');
     }
 }
@@ -103,6 +95,7 @@ function selectMainCategory(id) {
     state.selectedMainCategory = id;
     state.selectedSubCategory = null;
     state.autoConditions = [];
+    state.detailValues = {};
 
     document.querySelectorAll('#main-categories .select-card').forEach(card => {
         card.classList.toggle('selected', card.dataset.id === id);
@@ -145,7 +138,13 @@ function selectSubCategory(id) {
     }
 }
 
-// ── Step 2: Employee Count ──
+// ── Step 2: 업체 상세정보 (사원수 + 동적 필드) ──
+function renderStep2() {
+    renderEmployeeRanges();
+    renderDetailFields();
+    checkStep2Ready();
+}
+
 function renderEmployeeRanges() {
     const container = document.getElementById('employee-ranges');
     const icons = ['👤', '👥', '🏢', '🏭'];
@@ -157,9 +156,66 @@ function renderEmployeeRanges() {
             <div class="emp-label">${range.label}</div>
         </div>
     `).join('');
+}
 
-    if (state.selectedEmployeeCount !== null) {
-        document.getElementById('btn-step2-next').classList.remove('hidden');
+function renderDetailFields() {
+    const container = document.getElementById('detail-fields-container');
+    const cat = state.categories.find(c => c.id === state.selectedMainCategory);
+    const fields = cat?.detail_fields || [];
+
+    if (fields.length === 0) {
+        container.innerHTML = '';
+        return;
+    }
+
+    container.innerHTML = `
+        <div class="detail-section" style="margin-top: 24px;">
+            <div class="detail-section-title">사업장 상세 정보 <span class="detail-optional">(해당 항목만 입력)</span></div>
+            <div class="detail-fields-grid">
+                ${fields.map(f => renderDetailField(f)).join('')}
+            </div>
+        </div>
+    `;
+}
+
+function renderDetailField(field) {
+    const val = state.detailValues[field.id] || '';
+
+    if (field.type === 'select') {
+        return `
+            <div class="detail-field">
+                <label class="detail-label">${field.label}</label>
+                <select class="detail-input detail-select"
+                        onchange="updateDetailValue('${field.id}', this.value)">
+                    <option value="">선택하세요</option>
+                    ${field.options.map(opt => `
+                        <option value="${opt.value}" ${val === opt.value ? 'selected' : ''}>${opt.label}</option>
+                    `).join('')}
+                </select>
+            </div>
+        `;
+    }
+
+    return `
+        <div class="detail-field">
+            <label class="detail-label">${field.label}</label>
+            <div class="detail-input-wrap">
+                <input type="number" class="detail-input"
+                       placeholder="${field.placeholder || ''}"
+                       value="${val}"
+                       min="0"
+                       oninput="updateDetailValue('${field.id}', this.value)">
+                <span class="detail-unit">${field.unit || ''}</span>
+            </div>
+        </div>
+    `;
+}
+
+function updateDetailValue(key, value) {
+    if (value === '' || value === undefined) {
+        delete state.detailValues[key];
+    } else {
+        state.detailValues[key] = isNaN(Number(value)) ? value : Number(value);
     }
 }
 
@@ -170,7 +226,13 @@ function selectEmployeeCount(value) {
         card.classList.toggle('selected', parseInt(card.dataset.value) === value);
     });
 
-    document.getElementById('btn-step2-next').classList.remove('hidden');
+    checkStep2Ready();
+}
+
+function checkStep2Ready() {
+    if (state.selectedEmployeeCount !== null) {
+        document.getElementById('btn-step2-next').classList.remove('hidden');
+    }
 }
 
 // ── Step 3: Conditions ──
@@ -184,27 +246,41 @@ function renderConditions() {
         'food_business': '🍽️',
         'medical_facility': '🏥',
         'multi_use': '🏬',
+        'high_rise_building': '🏙️',
+        'electrical_work': '⚡',
+        'high_pressure_gas': '🔥',
+        'elevator_facility': '🛗',
+        'serious_accident': '⚖️',
     };
 
+    // 상세값에서 자동 추가되는 조건
+    const autoFromDetails = [];
+    if (state.detailValues.building_floors >= 11) autoFromDetails.push('high_rise_building');
+    if (state.detailValues.electrical_capacity >= 75) autoFromDetails.push('electrical_work');
+    if (state.detailValues.elevator_count >= 1) autoFromDetails.push('elevator_facility');
+    if (state.detailValues.construction_amount >= 1) autoFromDetails.push('construction_site');
+
+    const allAuto = [...new Set([...state.autoConditions, ...autoFromDetails])];
+
     container.innerHTML = entries.map(([key, cond]) => {
-        const isAuto = state.autoConditions.includes(key);
+        const isAuto = allAuto.includes(key);
         const isChecked = isAuto || state.selectedConditions.includes(key);
         return `
         <label class="condition-card ${isChecked ? 'checked' : ''}" id="cond-${key}">
             <input type="checkbox" value="${key}"
                 ${isChecked ? 'checked' : ''}
+                ${isAuto ? 'disabled' : ''}
                 onchange="toggleCondition('${key}', this.checked)">
             <div>
                 <div class="cond-name">${condIcons[key] || '📋'} ${cond.name}</div>
                 <div class="cond-desc">${cond.description}</div>
-                ${isAuto ? '<div class="cond-auto">✓ 선택한 업종에 따라 자동 선택됨</div>' : ''}
+                ${isAuto ? '<div class="cond-auto">✓ 업종/상세정보에 따라 자동 선택됨</div>' : ''}
             </div>
         </label>
         `;
     }).join('');
 
-    // Initialize selected conditions with auto conditions
-    state.selectedConditions = [...new Set([...state.autoConditions, ...state.selectedConditions])];
+    state.selectedConditions = [...new Set([...allAuto, ...state.selectedConditions])];
 }
 
 function toggleCondition(key, checked) {
@@ -231,6 +307,7 @@ async function doSearch() {
             industry_id: industryId,
             employee_count: state.selectedEmployeeCount || 1,
             conditions: state.selectedConditions,
+            detail_values: state.detailValues,
         }),
     });
 
@@ -241,7 +318,6 @@ async function doSearch() {
 
 // ── Results Rendering ──
 function renderResults(data) {
-    // Build summary
     const mainCat = state.categories.find(c => c.id === state.selectedMainCategory);
     let industryName = mainCat ? mainCat.name : '';
     if (state.selectedSubCategory && mainCat) {
@@ -256,15 +332,31 @@ function renderResults(data) {
         .map(c => state.conditions[c]?.name)
         .filter(Boolean);
 
-    // 다운로드용 데이터 저장
+    // 상세값 요약
+    const detailSummary = [];
+    if (state.detailValues.construction_amount)
+        detailSummary.push(`공사금액 ${state.detailValues.construction_amount}억원`);
+    if (state.detailValues.construction_type) {
+        const typeMap = {building:'건축', civil:'토목', plant:'플랜트', electrical:'전기·통신', interior:'인테리어', demolition:'해체·철거'};
+        detailSummary.push(typeMap[state.detailValues.construction_type] || state.detailValues.construction_type);
+    }
+    if (state.detailValues.building_floors)
+        detailSummary.push(`${state.detailValues.building_floors}층`);
+    if (state.detailValues.building_area)
+        detailSummary.push(`연면적 ${state.detailValues.building_area}㎡`);
+    if (state.detailValues.electrical_capacity)
+        detailSummary.push(`전기 ${state.detailValues.electrical_capacity}kW`);
+    if (state.detailValues.elevator_count)
+        detailSummary.push(`승강기 ${state.detailValues.elevator_count}대`);
+
     state.lastSearchResults = data.educations;
     state.lastSearchInfo = {
         industry_name: industryName,
         employee_label: empLabel,
         condition_names: condNames,
+        detail_summary: detailSummary,
     };
 
-    // 다운로드 섹션 표시
     const dlSection = document.getElementById('download-section');
     if (data.count > 0) {
         dlSection.classList.remove('hidden');
@@ -280,6 +372,11 @@ function renderResults(data) {
                 <div style="font-size:15px; font-weight:700; color:var(--gray-900);">
                     ${industryName} · ${empLabel}
                 </div>
+                ${detailSummary.length > 0 ? `
+                    <div class="summary-conditions" style="margin-top:6px;">
+                        ${detailSummary.map(d => `<span class="summary-tag detail-tag">${d}</span>`).join('')}
+                    </div>
+                ` : ''}
                 ${condNames.length > 0 ? `
                     <div class="summary-conditions">
                         ${condNames.map(n => `<span class="summary-tag">${n}</span>`).join('')}
@@ -293,7 +390,6 @@ function renderResults(data) {
         </div>
     `;
 
-    // Render results
     const container = document.getElementById('results-container');
 
     if (data.count === 0) {
@@ -309,11 +405,10 @@ function renderResults(data) {
         return;
     }
 
-    // Group by law
     const grouped = {};
     data.educations.forEach(edu => {
         const lawKey = edu.law_short_name || edu.law_name;
-        if (!grouped[lawKey]) grouped[lawKey] = { name: edu.law_name, url: edu.law_url, items: [] };
+        if (!grouped[lawKey]) grouped[lawKey] = { name: edu.law_name, url: edu.law_url, mst: edu.law_mst, items: [] };
         grouped[lawKey].items.push(edu);
     });
 
@@ -322,11 +417,13 @@ function renderResults(data) {
             <div class="result-group-header">
                 <span class="law-badge-lg">${shortName}</span>
                 <span class="law-full-name">${group.name}</span>
-                <a href="${group.url}" target="_blank" class="law-link">법령 원문 보기 →</a>
+                <a href="${group.url}" target="_blank" class="law-link">법령 전체 보기 ↗</a>
             </div>
             ${group.items.map(edu => renderEducationCard(edu)).join('')}
         </div>
     `).join('');
+
+    autoLoadFirstArticle(data.educations);
 }
 
 function renderEducationCard(edu) {
@@ -338,6 +435,11 @@ function renderEducationCard(edu) {
                 <div class="result-card-title">${edu.name}</div>
                 ${edu.penalty ? `<span class="penalty-tag">과태료: ${edu.penalty}</span>` : ''}
             </div>
+            ${edu.match_reason ? `
+                <div class="match-reason">
+                    <span class="match-reason-icon">✓</span> ${edu.match_reason}
+                </div>
+            ` : ''}
             <div class="info-grid">
                 <div class="info-cell">
                     <div class="info-cell-label">교육 대상</div>
@@ -378,19 +480,26 @@ function renderEducationCard(edu) {
     `;
 }
 
-// ── 법령 조문 원문 조회 ──
+function autoLoadFirstArticle(educations) {
+    if (!educations || educations.length === 0) return;
+    const first = educations[0];
+    if (first.law_mst && first.article_no) {
+        const cardId = `card-${first.id}`;
+        setTimeout(() => loadArticle(cardId, first.law_mst, first.article_no), 500);
+    }
+}
+
 async function loadArticle(cardId, mst, articleNo) {
     const panel = document.getElementById(`article-${cardId}`);
     const btn = document.querySelector(`#${cardId} .btn-law-article`);
 
-    // 토글
     if (panel.style.display !== 'none') {
         panel.style.display = 'none';
-        btn.classList.remove('active');
+        if (btn) btn.classList.remove('active');
         return;
     }
 
-    btn.classList.add('active');
+    if (btn) btn.classList.add('active');
     panel.style.display = 'block';
     panel.innerHTML = '<div class="article-loading"><span class="loading-spinner"></span> 법제처 API에서 조문을 불러오는 중...</div>';
 
@@ -445,7 +554,6 @@ function escapeHtml(text) {
     return div.innerHTML;
 }
 
-// ── Document Download ──
 async function downloadDocument(format) {
     if (!state.lastSearchResults || !state.lastSearchInfo) return;
 
@@ -484,4 +592,3 @@ async function downloadDocument(format) {
         btn.innerHTML = originalText;
     }
 }
-

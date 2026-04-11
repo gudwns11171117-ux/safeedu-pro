@@ -3,6 +3,11 @@
     {
       "id": "manufacturing",
       "name": "제조업",
+      "detail_fields": [
+        {"id": "building_floors", "label": "사업장 건물 층수", "type": "number", "unit": "층", "placeholder": "예: 5"},
+        {"id": "building_area", "label": "연면적", "type": "number", "unit": "㎡", "placeholder": "예: 3000"},
+        {"id": "electrical_capacity", "label": "전기설비 용량", "type": "number", "unit": "kW", "placeholder": "예: 100"}
+      ],
       "subcategories": [
         {"id": "mfg_chemical", "name": "화학제품 제조업", "conditions": ["hazardous_chemical"]},
         {"id": "mfg_metal", "name": "금속 제조·가공업", "conditions": []},
@@ -20,6 +25,18 @@
     {
       "id": "construction",
       "name": "건설업",
+      "detail_fields": [
+        {"id": "construction_amount", "label": "총 공사금액", "type": "number", "unit": "억원", "placeholder": "예: 150"},
+        {"id": "construction_type", "label": "공사 종류", "type": "select", "options": [
+          {"value": "building", "label": "건축공사"},
+          {"value": "civil", "label": "토목공사"},
+          {"value": "plant", "label": "플랜트공사"},
+          {"value": "electrical", "label": "전기·통신공사"},
+          {"value": "interior", "label": "실내건축·인테리어"},
+          {"value": "demolition", "label": "해체·철거공사"}
+        ]},
+        {"id": "building_floors", "label": "건축물 층수 (해당 시)", "type": "number", "unit": "층", "placeholder": "예: 15"}
+      ],
       "subcategories": [
         {"id": "con_general", "name": "종합건설업", "conditions": ["construction_site"]},
         {"id": "con_specialty", "name": "전문건설업", "conditions": ["construction_site"]},
@@ -31,6 +48,10 @@
     {
       "id": "service",
       "name": "서비스업",
+      "detail_fields": [
+        {"id": "building_floors", "label": "사업장 건물 층수", "type": "number", "unit": "층", "placeholder": "예: 3"},
+        {"id": "building_area", "label": "영업장 면적", "type": "number", "unit": "㎡", "placeholder": "예: 200"}
+      ],
       "subcategories": [
         {"id": "svc_restaurant", "name": "음식점업", "conditions": ["food_business", "multi_use"]},
         {"id": "svc_accommodation", "name": "숙박업", "conditions": ["multi_use"]},
@@ -48,6 +69,11 @@
     {
       "id": "healthcare",
       "name": "의료·보건업",
+      "detail_fields": [
+        {"id": "building_floors", "label": "건물 층수", "type": "number", "unit": "층", "placeholder": "예: 10"},
+        {"id": "building_area", "label": "연면적", "type": "number", "unit": "㎡", "placeholder": "예: 5000"},
+        {"id": "bed_count", "label": "병상 수 (해당 시)", "type": "number", "unit": "병상", "placeholder": "예: 200"}
+      ],
       "subcategories": [
         {"id": "hc_hospital", "name": "병원", "conditions": ["medical_facility"]},
         {"id": "hc_clinic", "name": "의원·치과·한의원", "conditions": ["medical_facility"]},
@@ -59,6 +85,10 @@
     {
       "id": "energy",
       "name": "에너지·환경업",
+      "detail_fields": [
+        {"id": "electrical_capacity", "label": "전기설비 용량", "type": "number", "unit": "kW", "placeholder": "예: 500"},
+        {"id": "storage_volume", "label": "위험물·가스 저장량", "type": "number", "unit": "톤", "placeholder": "예: 50"}
+      ],
       "subcategories": [
         {"id": "eng_gas_station", "name": "주유소·가스충전소", "conditions": ["dangerous_goods", "high_pressure_gas"]},
         {"id": "eng_power", "name": "발전·전기업", "conditions": ["electrical_work"]},
@@ -69,6 +99,11 @@
     {
       "id": "facility",
       "name": "시설·건물 관리업",
+      "detail_fields": [
+        {"id": "building_floors", "label": "관리 건물 층수", "type": "number", "unit": "층", "placeholder": "예: 20"},
+        {"id": "building_area", "label": "관리 건물 연면적", "type": "number", "unit": "㎡", "placeholder": "예: 15000"},
+        {"id": "elevator_count", "label": "승강기 수", "type": "number", "unit": "대", "placeholder": "예: 4"}
+      ],
       "subcategories": [
         {"id": "fac_building", "name": "건물관리·시설관리업", "conditions": []},
         {"id": "fac_elevator", "name": "승강기 관리업", "conditions": ["elevator_facility"]},
@@ -79,6 +114,7 @@
     {
       "id": "agriculture",
       "name": "농림어업",
+      "detail_fields": [],
       "subcategories": [
         {"id": "agr_farming", "name": "농업·축산업", "conditions": []},
         {"id": "agr_forestry", "name": "임업", "conditions": []},
@@ -88,6 +124,7 @@
     {
       "id": "mining",
       "name": "광업",
+      "detail_fields": [],
       "subcategories": [
         {"id": "min_general", "name": "광업 일반", "conditions": []}
       ]
@@ -97,9 +134,6 @@
     "hazardous_chemical": {"name": "유해화학물질 취급", "description": "유해화학물질을 취급·저장·운반하는 사업장"},
     "dangerous_goods": {"name": "위험물 저장·취급", "description": "위험물안전관리법상 위험물을 저장·취급하는 사업장"},
     "construction_site": {"name": "건설현장 운영", "description": "건설공사 현장을 운영하는 사업장"},
-    "construction_120": {"name": "공사금액 120억 이상 (토목 150억)", "description": "공사금액 120억 이상(토목공사 150억 이상) 건설현장"},
-    "construction_50": {"name": "공사금액 50억 이상", "description": "공사금액 50억 이상 건설현장 (안전보건조정자 선임 대상)"},
-    "construction_1": {"name": "공사금액 1억 이상", "description": "공사금액 1억 이상 건설현장 (산재예방 안전보건대장 작성 대상)"},
     "food_business": {"name": "식품 제조·판매", "description": "식품위생법상 영업허가·신고 대상 사업장"},
     "medical_facility": {"name": "의료기관", "description": "의료법상 의료기관에 해당하는 시설"},
     "multi_use": {"name": "다중이용업소", "description": "다중이용업소의 안전관리에 관한 특별법 대상 (음식점, PC방, 노래방 등)"},

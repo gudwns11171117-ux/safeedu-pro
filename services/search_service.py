@@ -24,13 +24,15 @@ def get_laws():
     return {law['id']: law for law in data['laws']}
 
 
-def search_educations(industry_id, employee_count, conditions):
-    """업종 + 사원수 + 추가조건으로 해당 안전교육 필터링"""
+def search_educations(industry_id, employee_count, conditions, detail_values=None):
+    """업종 + 사원수 + 추가조건 + 상세값으로 해당 안전교육 필터링"""
     db = load_json('education_db.json')
     categories = load_json('industry_categories.json')
     laws = {law['id']: law for law in db['laws']}
 
-    # 업종의 대분류 ID 찾기
+    if detail_values is None:
+        detail_values = {}
+
     industry_main = None
     industry_sub = None
     for cat in categories['categories']:
@@ -45,14 +47,30 @@ def search_educations(industry_id, employee_count, conditions):
         if industry_main:
             break
 
-    # 소분류에 포함된 기본 조건 추가
     all_conditions = set(conditions)
     if industry_sub and 'conditions' in industry_sub:
         all_conditions.update(industry_sub['conditions'])
 
+    # 상세값에서 자동 조건 추가
+    if detail_values.get('building_floors', 0) >= 11:
+        all_conditions.add('high_rise_building')
+    if detail_values.get('electrical_capacity', 0) >= 75:
+        all_conditions.add('electrical_work')
+    if detail_values.get('elevator_count', 0) >= 1:
+        all_conditions.add('elevator_facility')
+    if detail_values.get('construction_amount', 0) >= 1:
+        all_conditions.add('construction_site')
+    if detail_values.get('construction_amount', 0) >= 50:
+        all_conditions.add('construction_50')
+    if detail_values.get('construction_amount', 0) >= 120:
+        all_conditions.add('construction_120')
+
     results = []
     for edu in db['educations']:
-        if not _matches(edu, industry_main, employee_count, all_conditions):
+        match_result = _matches_extended(
+            edu, industry_main, employee_count, all_conditions, detail_values
+        )
+        if not match_result['matched']:
             continue
         law_info = laws.get(edu['law_id'], {})
         results.append({
@@ -64,28 +82,52 @@ def search_educations(industry_id, employee_count, conditions):
             'last_amendment': law_info.get('last_amendment', ''),
             'law_mst': law_info.get('law_mst', ''),
             'article_no': edu.get('article_no', ''),
+            'match_reason': match_result.get('reason', ''),
         })
 
     return results
 
 
-def _matches(edu, industry_main, employee_count, conditions):
-    """교육 항목이 주어진 조건에 해당하는지 판단"""
-    # 사원수 조건
+def _matches_extended(edu, industry_main, employee_count, conditions, detail_values):
+    """교육 항목이 주어진 조건에 해당하는지 판단 (상세 수치 포함)"""
     if employee_count < edu.get('min_employees', 0):
-        return False
+        return {'matched': False}
 
-    # 업종 조건
     applicable = edu.get('applicable_industries', [])
     if 'all' not in applicable and industry_main not in applicable:
-        return False
+        return {'matched': False}
 
-    # 필수 추가조건 체크
     required = set(edu.get('required_conditions', []))
     if required and not required.issubset(conditions):
-        return False
+        return {'matched': False}
 
-    return True
+    numeric = edu.get('numeric_conditions', {})
+    reason = ''
+
+    if 'construction_amount' in numeric:
+        amount = detail_values.get('construction_amount', 0)
+        con_type = detail_values.get('construction_type', 'building')
+        min_val = numeric['construction_amount'].get('min', 0)
+        civil_min = numeric['construction_amount'].get('civil_min', min_val)
+        threshold = civil_min if con_type == 'civil' else min_val
+        if amount < threshold:
+            return {'matched': False}
+        reason = f"공사금액 {amount}억원 >= {threshold}억원 기준 충족"
+
+    if 'electrical_capacity' in numeric:
+        cap = detail_values.get('electrical_capacity', 0)
+        min_cap = numeric['electrical_capacity'].get('min', 0)
+        if cap < min_cap:
+            return {'matched': False}
+        reason = f"전기설비 {cap}kW >= {min_cap}kW 기준 충족"
+
+    if 'elevator_count' in numeric:
+        count = detail_values.get('elevator_count', 0)
+        if count < 1:
+            return {'matched': False}
+        reason = f"승강기 {count}대 설치"
+
+    return {'matched': True, 'reason': reason}
 
 
 def get_employee_ranges():

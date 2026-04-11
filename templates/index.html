@@ -174,22 +174,27 @@
                 </div>
             </section>
 
-            <!-- Step 2: 사원수 -->
+            <!-- Step 2: 업체 상세정보 -->
             <section id="step-2" class="step-panel hidden">
                 <div class="panel-card">
                     <div class="panel-header">
                         <div>
-                            <h2 class="panel-title">상시근로자 수를 선택해주세요</h2>
-                            <p class="panel-desc">사업장에 상시 근무하는 근로자 수에 따라 적용되는 교육이 달라집니다.</p>
+                            <h2 class="panel-title">업체 상세정보를 입력해주세요</h2>
+                            <p class="panel-desc">정확한 법적 의무를 확인하기 위해 사업장의 상세 정보를 입력해주세요.</p>
                         </div>
                     </div>
                     <div class="panel-body">
-                        <div id="employee-ranges" class="card-grid cols-4"></div>
+                        <div class="detail-section">
+                            <div class="detail-section-title">상시근로자 수</div>
+                            <div id="employee-ranges" class="card-grid cols-4"></div>
+                        </div>
+                        <div id="detail-fields-container"></div>
                         <div class="info-callout">
                             <div class="callout-icon">ℹ️</div>
                             <div>
                                 <strong>참고:</strong> 5인 미만 사업장은 산업안전보건법상 안전보건교육이 면제됩니다.
                                 50인 이상은 안전·보건관리자 선임 의무가 추가됩니다.
+                                <br><strong>건설업:</strong> 공사금액에 따라 안전관리자 선임, 산업안전보건위원회 구성 등 추가 의무가 발생합니다.
                             </div>
                         </div>
                     </div>

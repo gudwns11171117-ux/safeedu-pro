@@ -138,7 +138,8 @@
       ],
       "required_conditions": [],
       "notes": "5인 미만 사업장은 적용 제외.",
-      "article_no": "29"
+      "article_no": "29",
+      "numeric_conditions": {}
     },
     {
       "id": "osha_regular_nonoffice",
@@ -156,7 +157,8 @@
       ],
       "required_conditions": [],
       "notes": "판매업무 직접 종사자는 매분기 3시간.",
-      "article_no": "29"
+      "article_no": "29",
+      "numeric_conditions": {}
     },
     {
       "id": "osha_supervisor",
@@ -174,7 +176,8 @@
       ],
       "required_conditions": [],
       "notes": "",
-      "article_no": "29"
+      "article_no": "29",
+      "numeric_conditions": {}
     },
     {
       "id": "osha_new_hire",
@@ -192,7 +195,8 @@
       ],
       "required_conditions": [],
       "notes": "일용근로자는 1시간 이상.",
-      "article_no": "29"
+      "article_no": "29",
+      "numeric_conditions": {}
     },
     {
       "id": "osha_job_change",
@@ -210,7 +214,8 @@
       ],
       "required_conditions": [],
       "notes": "",
-      "article_no": "29"
+      "article_no": "29",
+      "numeric_conditions": {}
     },
     {
       "id": "osha_special",
@@ -231,7 +236,8 @@
       ],
       "required_conditions": [],
       "notes": "밀폐공간, 프레스, 크레인, 용접, 석면해체, 방사선, 고압전기 등 38개 작업. 단기간·간헐적 작업은 2시간.",
-      "article_no": "29"
+      "article_no": "29",
+      "numeric_conditions": {}
     },
     {
       "id": "osha_safety_manager",
@@ -252,7 +258,8 @@
       ],
       "required_conditions": [],
       "notes": "50인 이상 사업장. 건설업은 공사금액 120억(토목 150억) 이상.",
-      "article_no": "17"
+      "article_no": "17",
+      "numeric_conditions": {}
     },
     {
       "id": "osha_safety_manager_con",
@@ -272,7 +279,14 @@
         "construction_120"
       ],
       "notes": "공사금액 120억 이상(토목공사 150억 이상) 건설현장은 사원수 무관하게 안전관리자 선임 필수.",
-      "article_no": "17"
+      "article_no": "17",
+      "numeric_conditions": {
+        "construction_amount": {
+          "min": 120,
+          "civil_min": 150,
+          "description": "공사금액 120억 이상 (토목 150억 이상)"
+        }
+      }
     },
     {
       "id": "osha_health_manager",
@@ -290,7 +304,8 @@
       ],
       "required_conditions": [],
       "notes": "50인 이상 사업장. 일부 업종(금융·보험 등)은 300인 이상.",
-      "article_no": "18"
+      "article_no": "18",
+      "numeric_conditions": {}
     },
     {
       "id": "osha_committee",
@@ -308,7 +323,8 @@
       ],
       "required_conditions": [],
       "notes": "100인 이상 사업장. 건설업은 공사금액 120억(토목 150억) 이상. 토사·석면 해체는 50억 이상.",
-      "article_no": "24"
+      "article_no": "24",
+      "numeric_conditions": {}
     },
     {
       "id": "osha_risk_assessment",
@@ -326,7 +342,8 @@
       ],
       "required_conditions": [],
       "notes": "5인 이상 모든 사업장 의무. 사고 발생 시 또는 작업 변경 시 수시평가.",
-      "article_no": "36"
+      "article_no": "36",
+      "numeric_conditions": {}
     },
     {
       "id": "osha_construction_basic_edu",
@@ -346,7 +363,8 @@
         "construction_site"
       ],
       "notes": "건설업 기초안전보건교육기관에서 이수. 1회 이수하면 타 현장에서도 유효.",
-      "article_no": "31"
+      "article_no": "31",
+      "numeric_conditions": {}
     },
     {
       "id": "serious_duty",
@@ -364,7 +382,8 @@
       ],
       "required_conditions": [],
       "notes": "5인 이상 모든 사업장 적용 (2024.1.27부터). 안전보건 목표·경영방침, 전담조직, 예산, 점검 등 의무.",
-      "article_no": "4"
+      "article_no": "4",
+      "numeric_conditions": {}
     },
     {
       "id": "serious_edu",
@@ -382,7 +401,8 @@
       ],
       "required_conditions": [],
       "notes": "5인 이상 모든 사업장. 경영책임자가 직접 이수해야 함.",
-      "article_no": "4"
+      "article_no": "4",
+      "numeric_conditions": {}
     },
     {
       "id": "chem_safety_edu",
@@ -402,7 +422,8 @@
         "hazardous_chemical"
       ],
       "notes": "기술인력: 선임 후 2년 내 16시간, 이후 3년마다. 취급담당자(6개월 이상): 취급 전 8시간 + 3개월 내 8시간.",
-      "article_no": "33"
+      "article_no": "33",
+      "numeric_conditions": {}
     },
     {
       "id": "danger_lecture",
@@ -422,7 +443,8 @@
         "dangerous_goods"
       ],
       "notes": "위험물 저장소·취급소·제조소 운영 시 필수. 주유소 포함.",
-      "article_no": "28"
+      "article_no": "28",
+      "numeric_conditions": {}
     },
     {
       "id": "danger_practice",
@@ -442,7 +464,8 @@
         "dangerous_goods"
       ],
       "notes": "일부(4시간)는 사이버교육 대체 가능.",
-      "article_no": "28"
+      "article_no": "28",
+      "numeric_conditions": {}
     },
     {
       "id": "fire_manager_new",
@@ -460,7 +483,8 @@
       ],
       "required_conditions": [],
       "notes": "1급(30층이상/11층+위험물), 2급(11층이상/지하가/1000㎡이상), 3급(공동주택 등). 해당 건물 소유·관리자 선임 필수.",
-      "article_no": "34"
+      "article_no": "34",
+      "numeric_conditions": {}
     },
     {
       "id": "fire_manager_regular",
@@ -478,7 +502,8 @@
       ],
       "required_conditions": [],
       "notes": "2026년부터 ZOOM 원격교육, 혼합형(이론 온라인+실습 오프라인) 선택 가능.",
-      "article_no": "34"
+      "article_no": "34",
+      "numeric_conditions": {}
     },
     {
       "id": "fire_drill",
@@ -496,7 +521,8 @@
       ],
       "required_conditions": [],
       "notes": "소방안전관리 대상 건물의 모든 근무자. 소방관서에 훈련 통보 필요.",
-      "article_no": "22"
+      "article_no": "22",
+      "numeric_conditions": {}
     },
     {
       "id": "construction_basic",
@@ -516,7 +542,8 @@
         "construction_site"
       ],
       "notes": "",
-      "article_no": "20"
+      "article_no": "20",
+      "numeric_conditions": {}
     },
     {
       "id": "construction_continuing",
@@ -536,7 +563,8 @@
         "construction_site"
       ],
       "notes": "산안법 교육 이수 시 일부 인정 가능.",
-      "article_no": "20"
+      "article_no": "20",
+      "numeric_conditions": {}
     },
     {
       "id": "construction_safety",
@@ -556,7 +584,8 @@
         "construction_site"
       ],
       "notes": "",
-      "article_no": "20"
+      "article_no": "20",
+      "numeric_conditions": {}
     },
     {
       "id": "construction_coordinator",
@@ -576,7 +605,13 @@
         "construction_50"
       ],
       "notes": "공사금액 50억 이상이고 2개 이상 건설업체가 동일 현장에서 작업 시 필수.",
-      "article_no": "73"
+      "article_no": "73",
+      "numeric_conditions": {
+        "construction_amount": {
+          "min": 50,
+          "description": "공사금액 50억 이상"
+        }
+      }
     },
     {
       "id": "food_new",
@@ -596,7 +631,8 @@
         "food_business"
       ],
       "notes": "온라인 교육 가능 (한국식품산업협회, 한국외식업중앙회 등).",
-      "article_no": "41"
+      "article_no": "41",
+      "numeric_conditions": {}
     },
     {
       "id": "food_regular",
@@ -616,7 +652,8 @@
         "food_business"
       ],
       "notes": "온라인 교육 가능.",
-      "article_no": "41"
+      "article_no": "41",
+      "numeric_conditions": {}
     },
     {
       "id": "medical_infection",
@@ -636,7 +673,8 @@
         "medical_facility"
       ],
       "notes": "질병관리청 위탁사업으로 교육과정 운영.",
-      "article_no": "47"
+      "article_no": "47",
+      "numeric_conditions": {}
     },
     {
       "id": "medical_radiation",
@@ -656,7 +694,8 @@
         "medical_facility"
       ],
       "notes": "방사선 발생장치를 설치·운영하는 의료기관.",
-      "article_no": "37"
+      "article_no": "37",
+      "numeric_conditions": {}
     },
     {
       "id": "electrical_manager",
@@ -676,7 +715,13 @@
         "electrical_work"
       ],
       "notes": "전기설비 용량 75kW 이상 사업장은 전기안전관리자 선임 필수. 한국전기안전공사 위탁 가능.",
-      "article_no": "22"
+      "article_no": "22",
+      "numeric_conditions": {
+        "electrical_capacity": {
+          "min": 75,
+          "description": "전기설비 용량 75kW 이상"
+        }
+      }
     },
     {
       "id": "electrical_worker",
@@ -696,7 +741,8 @@
         "electrical_work"
       ],
       "notes": "전기공사업, 전기설비 유지보수업 종사자.",
-      "article_no": "73"
+      "article_no": "73",
+      "numeric_conditions": {}
     },
     {
       "id": "gas_safety_edu",
@@ -716,7 +762,8 @@
         "high_pressure_gas"
       ],
       "notes": "LPG, CNG, 산소, 질소 등 고압가스 제조·저장·판매·사용 사업장. 가스충전소, 가스배관업 포함.",
-      "article_no": "23"
+      "article_no": "23",
+      "numeric_conditions": {}
     },
     {
       "id": "elevator_edu",
@@ -736,7 +783,13 @@
         "elevator_facility"
       ],
       "notes": "승강기가 설치된 건물의 관리주체. 한국승강기안전공단에서 교육.",
-      "article_no": "29"
+      "article_no": "29",
+      "numeric_conditions": {
+        "elevator_count": {
+          "min": 1,
+          "description": "승강기 1대 이상 설치·관리"
+        }
+      }
     },
     {
       "id": "multi_use_safety",
@@ -756,7 +809,8 @@
         "multi_use"
       ],
       "notes": "음식점, PC방, 노래방, 학원, 목욕장, 게임장 등 다중이용업소. 소방안전교육과 별도.",
-      "article_no": "8"
+      "article_no": "8",
+      "numeric_conditions": {}
     }
   ]
 }
