@@ -4,7 +4,8 @@
       "id": "osha",
       "name": "산업안전보건법",
       "short_name": "산안법",
-      "law_id": "002080",
+      "law_id": "001766",
+      "law_mst": "276853",
       "last_checked": "2026-04-10",
       "last_amendment": "2024-01-09",
       "law_url": "https://www.law.go.kr/법령/산업안전보건법"
@@ -13,7 +14,8 @@
       "id": "serious",
       "name": "중대재해 처벌 등에 관한 법률",
       "short_name": "중대재해법",
-      "law_id": "017979",
+      "law_id": "013993",
+      "law_mst": "228817",
       "last_checked": "2026-04-10",
       "last_amendment": "2024-01-09",
       "law_url": "https://www.law.go.kr/법령/중대재해처벌등에관한법률"
@@ -22,7 +24,8 @@
       "id": "chemical",
       "name": "화학물질관리법",
       "short_name": "화관법",
-      "law_id": "012532",
+      "law_id": "000162",
+      "law_mst": "276815",
       "last_checked": "2026-04-10",
       "last_amendment": "2024-01-09",
       "law_url": "https://www.law.go.kr/법령/화학물질관리법"
@@ -31,7 +34,8 @@
       "id": "dangerous_goods",
       "name": "위험물안전관리법",
       "short_name": "위안법",
-      "law_id": "006883",
+      "law_id": "009502",
+      "law_mst": "259933",
       "last_checked": "2026-04-10",
       "last_amendment": "2023-12-26",
       "law_url": "https://www.law.go.kr/법령/위험물안전관리법"
@@ -40,7 +44,8 @@
       "id": "fire_safety",
       "name": "화재의 예방 및 안전관리에 관한 법률",
       "short_name": "화재예방법",
-      "law_id": "019134",
+      "law_id": "009503",
+      "law_mst": "236977",
       "last_checked": "2026-04-10",
       "last_amendment": "2024-01-09",
       "law_url": "https://www.law.go.kr/법령/화재의예방및안전관리에관한법률"
@@ -49,7 +54,8 @@
       "id": "construction",
       "name": "건설기술 진흥법",
       "short_name": "건기법",
-      "law_id": "011710",
+      "law_id": "001807",
+      "law_mst": "276921",
       "last_checked": "2026-04-10",
       "last_amendment": "2024-01-09",
       "law_url": "https://www.law.go.kr/법령/건설기술진흥법"
@@ -58,7 +64,8 @@
       "id": "food_hygiene",
       "name": "식품위생법",
       "short_name": "식위법",
-      "law_id": "002667",
+      "law_id": "001805",
+      "law_mst": "277149",
       "last_checked": "2026-04-10",
       "last_amendment": "2024-01-09",
       "law_url": "https://www.law.go.kr/법령/식품위생법"
@@ -67,7 +74,8 @@
       "id": "medical",
       "name": "의료법",
       "short_name": "의료법",
-      "law_id": "002680",
+      "law_id": "002019",
+      "law_mst": "242991",
       "last_checked": "2026-04-10",
       "last_amendment": "2024-01-09",
       "law_url": "https://www.law.go.kr/법령/의료법"
@@ -76,7 +84,8 @@
       "id": "electrical",
       "name": "전기안전관리법",
       "short_name": "전기안전법",
-      "law_id": "019078",
+      "law_id": "013718",
+      "law_mst": "268805",
       "last_checked": "2026-04-10",
       "last_amendment": "2024-01-09",
       "law_url": "https://www.law.go.kr/법령/전기안전관리법"
@@ -85,7 +94,8 @@
       "id": "high_pressure_gas",
       "name": "고압가스 안전관리법",
       "short_name": "고압가스법",
-      "law_id": "003498",
+      "law_id": "001850",
+      "law_mst": "283919",
       "last_checked": "2026-04-10",
       "last_amendment": "2024-01-09",
       "law_url": "https://www.law.go.kr/법령/고압가스안전관리법"
@@ -94,7 +104,8 @@
       "id": "elevator",
       "name": "승강기 안전관리법",
       "short_name": "승강기법",
-      "law_id": "015785",
+      "law_id": "001458",
+      "law_mst": "259475",
       "last_checked": "2026-04-10",
       "last_amendment": "2024-01-09",
       "law_url": "https://www.law.go.kr/법령/승강기안전관리법"
@@ -103,7 +114,8 @@
       "id": "multi_use",
       "name": "다중이용업소의 안전관리에 관한 특별법",
       "short_name": "다중이용업법",
-      "law_id": "008402",
+      "law_id": "010235",
+      "law_mst": "247231",
       "last_checked": "2026-04-10",
       "last_amendment": "2024-01-09",
       "law_url": "https://www.law.go.kr/법령/다중이용업소의안전관리에관한특별법"
@@ -121,9 +133,12 @@
       "penalty": "근로자 1명당: 1차 10만원, 2차 20만원, 3차 50만원",
       "legal_basis": "산업안전보건법 제29조, 시행규칙 별표4",
       "min_employees": 5,
-      "applicable_industries": ["all"],
+      "applicable_industries": [
+        "all"
+      ],
       "required_conditions": [],
-      "notes": "5인 미만 사업장은 적용 제외."
+      "notes": "5인 미만 사업장은 적용 제외.",
+      "article_no": "29"
     },
     {
       "id": "osha_regular_nonoffice",
@@ -136,9 +151,12 @@
       "penalty": "근로자 1명당: 1차 10만원, 2차 20만원, 3차 50만원",
       "legal_basis": "산업안전보건법 제29조, 시행규칙 별표4",
       "min_employees": 5,
-      "applicable_industries": ["all"],
+      "applicable_industries": [
+        "all"
+      ],
       "required_conditions": [],
-      "notes": "판매업무 직접 종사자는 매분기 3시간."
+      "notes": "판매업무 직접 종사자는 매분기 3시간.",
+      "article_no": "29"
     },
     {
       "id": "osha_supervisor",
@@ -151,9 +169,12 @@
       "penalty": "근로자 1명당: 1차 10만원, 2차 20만원, 3차 50만원",
       "legal_basis": "산업안전보건법 제29조, 시행규칙 별표4",
       "min_employees": 5,
-      "applicable_industries": ["all"],
+      "applicable_industries": [
+        "all"
+      ],
       "required_conditions": [],
-      "notes": ""
+      "notes": "",
+      "article_no": "29"
     },
     {
       "id": "osha_new_hire",
@@ -166,9 +187,12 @@
       "penalty": "근로자 1명당: 1차 10만원, 2차 20만원, 3차 50만원",
       "legal_basis": "산업안전보건법 제29조, 시행규칙 별표4",
       "min_employees": 5,
-      "applicable_industries": ["all"],
+      "applicable_industries": [
+        "all"
+      ],
       "required_conditions": [],
-      "notes": "일용근로자는 1시간 이상."
+      "notes": "일용근로자는 1시간 이상.",
+      "article_no": "29"
     },
     {
       "id": "osha_job_change",
@@ -181,9 +205,12 @@
       "penalty": "근로자 1명당: 1차 10만원, 2차 20만원, 3차 50만원",
       "legal_basis": "산업안전보건법 제29조, 시행규칙 별표4",
       "min_employees": 5,
-      "applicable_industries": ["all"],
+      "applicable_industries": [
+        "all"
+      ],
       "required_conditions": [],
-      "notes": ""
+      "notes": "",
+      "article_no": "29"
     },
     {
       "id": "osha_special",
@@ -196,9 +223,15 @@
       "penalty": "근로자 1명당: 1차 10만원, 2차 20만원, 3차 50만원",
       "legal_basis": "산업안전보건법 제29조제3항, 시행규칙 별표5",
       "min_employees": 5,
-      "applicable_industries": ["manufacturing", "construction", "mining", "energy"],
+      "applicable_industries": [
+        "manufacturing",
+        "construction",
+        "mining",
+        "energy"
+      ],
       "required_conditions": [],
-      "notes": "밀폐공간, 프레스, 크레인, 용접, 석면해체, 방사선, 고압전기 등 38개 작업. 단기간·간헐적 작업은 2시간."
+      "notes": "밀폐공간, 프레스, 크레인, 용접, 석면해체, 방사선, 고압전기 등 38개 작업. 단기간·간헐적 작업은 2시간.",
+      "article_no": "29"
     },
     {
       "id": "osha_safety_manager",
@@ -211,9 +244,15 @@
       "penalty": "미선임 시 500만원 이하 과태료",
       "legal_basis": "산업안전보건법 제17조, 제32조",
       "min_employees": 50,
-      "applicable_industries": ["manufacturing", "construction", "mining", "energy"],
+      "applicable_industries": [
+        "manufacturing",
+        "construction",
+        "mining",
+        "energy"
+      ],
       "required_conditions": [],
-      "notes": "50인 이상 사업장. 건설업은 공사금액 120억(토목 150억) 이상."
+      "notes": "50인 이상 사업장. 건설업은 공사금액 120억(토목 150억) 이상.",
+      "article_no": "17"
     },
     {
       "id": "osha_safety_manager_con",
@@ -226,9 +265,14 @@
       "penalty": "미선임 시 500만원 이하 과태료",
       "legal_basis": "산업안전보건법 제17조, 시행령 별표3",
       "min_employees": 1,
-      "applicable_industries": ["construction"],
-      "required_conditions": ["construction_120"],
-      "notes": "공사금액 120억 이상(토목공사 150억 이상) 건설현장은 사원수 무관하게 안전관리자 선임 필수."
+      "applicable_industries": [
+        "construction"
+      ],
+      "required_conditions": [
+        "construction_120"
+      ],
+      "notes": "공사금액 120억 이상(토목공사 150억 이상) 건설현장은 사원수 무관하게 안전관리자 선임 필수.",
+      "article_no": "17"
     },
     {
       "id": "osha_health_manager",
@@ -241,9 +285,12 @@
       "penalty": "미선임 시 500만원 이하 과태료",
       "legal_basis": "산업안전보건법 제18조, 제32조",
       "min_employees": 50,
-      "applicable_industries": ["all"],
+      "applicable_industries": [
+        "all"
+      ],
       "required_conditions": [],
-      "notes": "50인 이상 사업장. 일부 업종(금융·보험 등)은 300인 이상."
+      "notes": "50인 이상 사업장. 일부 업종(금융·보험 등)은 300인 이상.",
+      "article_no": "18"
     },
     {
       "id": "osha_committee",
@@ -256,9 +303,12 @@
       "penalty": "500만원 이하 과태료",
       "legal_basis": "산업안전보건법 제24조",
       "min_employees": 100,
-      "applicable_industries": ["all"],
+      "applicable_industries": [
+        "all"
+      ],
       "required_conditions": [],
-      "notes": "100인 이상 사업장. 건설업은 공사금액 120억(토목 150억) 이상. 토사·석면 해체는 50억 이상."
+      "notes": "100인 이상 사업장. 건설업은 공사금액 120억(토목 150억) 이상. 토사·석면 해체는 50억 이상.",
+      "article_no": "24"
     },
     {
       "id": "osha_risk_assessment",
@@ -271,9 +321,12 @@
       "penalty": "미실시 시 과태료 (최대 500만원)",
       "legal_basis": "산업안전보건법 제36조",
       "min_employees": 5,
-      "applicable_industries": ["all"],
+      "applicable_industries": [
+        "all"
+      ],
       "required_conditions": [],
-      "notes": "5인 이상 모든 사업장 의무. 사고 발생 시 또는 작업 변경 시 수시평가."
+      "notes": "5인 이상 모든 사업장 의무. 사고 발생 시 또는 작업 변경 시 수시평가.",
+      "article_no": "36"
     },
     {
       "id": "osha_construction_basic_edu",
@@ -286,9 +339,14 @@
       "penalty": "1차 10만원, 2차 20만원, 3차 50만원",
       "legal_basis": "산업안전보건법 제31조",
       "min_employees": 1,
-      "applicable_industries": ["construction"],
-      "required_conditions": ["construction_site"],
-      "notes": "건설업 기초안전보건교육기관에서 이수. 1회 이수하면 타 현장에서도 유효."
+      "applicable_industries": [
+        "construction"
+      ],
+      "required_conditions": [
+        "construction_site"
+      ],
+      "notes": "건설업 기초안전보건교육기관에서 이수. 1회 이수하면 타 현장에서도 유효.",
+      "article_no": "31"
     },
     {
       "id": "serious_duty",
@@ -301,9 +359,12 @@
       "penalty": "사망 시: 1년 이상 징역 또는 10억원 이하 벌금. 부상·질병 시: 7년 이하 징역 또는 1억원 이하 벌금",
       "legal_basis": "중대재해처벌법 제4조, 제5조",
       "min_employees": 5,
-      "applicable_industries": ["all"],
+      "applicable_industries": [
+        "all"
+      ],
       "required_conditions": [],
-      "notes": "5인 이상 모든 사업장 적용 (2024.1.27부터). 안전보건 목표·경영방침, 전담조직, 예산, 점검 등 의무."
+      "notes": "5인 이상 모든 사업장 적용 (2024.1.27부터). 안전보건 목표·경영방침, 전담조직, 예산, 점검 등 의무.",
+      "article_no": "4"
     },
     {
       "id": "serious_edu",
@@ -316,9 +377,12 @@
       "penalty": "미이행 시 5천만원 이하 과태료",
       "legal_basis": "중대재해처벌법 시행령 제4조제8호",
       "min_employees": 5,
-      "applicable_industries": ["all"],
+      "applicable_industries": [
+        "all"
+      ],
       "required_conditions": [],
-      "notes": "5인 이상 모든 사업장. 경영책임자가 직접 이수해야 함."
+      "notes": "5인 이상 모든 사업장. 경영책임자가 직접 이수해야 함.",
+      "article_no": "4"
     },
     {
       "id": "chem_safety_edu",
@@ -331,9 +395,14 @@
       "penalty": "300만원 이하 과태료",
       "legal_basis": "화학물질관리법 제33조, 시행규칙 별표6의2",
       "min_employees": 1,
-      "applicable_industries": ["all"],
-      "required_conditions": ["hazardous_chemical"],
-      "notes": "기술인력: 선임 후 2년 내 16시간, 이후 3년마다. 취급담당자(6개월 이상): 취급 전 8시간 + 3개월 내 8시간."
+      "applicable_industries": [
+        "all"
+      ],
+      "required_conditions": [
+        "hazardous_chemical"
+      ],
+      "notes": "기술인력: 선임 후 2년 내 16시간, 이후 3년마다. 취급담당자(6개월 이상): 취급 전 8시간 + 3개월 내 8시간.",
+      "article_no": "33"
     },
     {
       "id": "danger_lecture",
@@ -346,9 +415,14 @@
       "penalty": "200만원 이하 과태료",
       "legal_basis": "위험물안전관리법 제28조",
       "min_employees": 1,
-      "applicable_industries": ["all"],
-      "required_conditions": ["dangerous_goods"],
-      "notes": "위험물 저장소·취급소·제조소 운영 시 필수. 주유소 포함."
+      "applicable_industries": [
+        "all"
+      ],
+      "required_conditions": [
+        "dangerous_goods"
+      ],
+      "notes": "위험물 저장소·취급소·제조소 운영 시 필수. 주유소 포함.",
+      "article_no": "28"
     },
     {
       "id": "danger_practice",
@@ -361,9 +435,14 @@
       "penalty": "200만원 이하 과태료",
       "legal_basis": "위험물안전관리법 제28조",
       "min_employees": 1,
-      "applicable_industries": ["all"],
-      "required_conditions": ["dangerous_goods"],
-      "notes": "일부(4시간)는 사이버교육 대체 가능."
+      "applicable_industries": [
+        "all"
+      ],
+      "required_conditions": [
+        "dangerous_goods"
+      ],
+      "notes": "일부(4시간)는 사이버교육 대체 가능.",
+      "article_no": "28"
     },
     {
       "id": "fire_manager_new",
@@ -376,9 +455,12 @@
       "penalty": "200만원 이하 과태료",
       "legal_basis": "화재의 예방 및 안전관리에 관한 법률 제34조",
       "min_employees": 1,
-      "applicable_industries": ["all"],
+      "applicable_industries": [
+        "all"
+      ],
       "required_conditions": [],
-      "notes": "1급(30층이상/11층+위험물), 2급(11층이상/지하가/1000㎡이상), 3급(공동주택 등). 해당 건물 소유·관리자 선임 필수."
+      "notes": "1급(30층이상/11층+위험물), 2급(11층이상/지하가/1000㎡이상), 3급(공동주택 등). 해당 건물 소유·관리자 선임 필수.",
+      "article_no": "34"
     },
     {
       "id": "fire_manager_regular",
@@ -391,9 +473,12 @@
       "penalty": "200만원 이하 과태료",
       "legal_basis": "화재의 예방 및 안전관리에 관한 법률 제34조",
       "min_employees": 1,
-      "applicable_industries": ["all"],
+      "applicable_industries": [
+        "all"
+      ],
       "required_conditions": [],
-      "notes": "2026년부터 ZOOM 원격교육, 혼합형(이론 온라인+실습 오프라인) 선택 가능."
+      "notes": "2026년부터 ZOOM 원격교육, 혼합형(이론 온라인+실습 오프라인) 선택 가능.",
+      "article_no": "34"
     },
     {
       "id": "fire_drill",
@@ -406,9 +491,12 @@
       "penalty": "300만원 이하 과태료",
       "legal_basis": "화재의 예방 및 안전관리에 관한 법률 제22조",
       "min_employees": 1,
-      "applicable_industries": ["all"],
+      "applicable_industries": [
+        "all"
+      ],
       "required_conditions": [],
-      "notes": "소방안전관리 대상 건물의 모든 근무자. 소방관서에 훈련 통보 필요."
+      "notes": "소방안전관리 대상 건물의 모든 근무자. 소방관서에 훈련 통보 필요.",
+      "article_no": "22"
     },
     {
       "id": "construction_basic",
@@ -421,9 +509,14 @@
       "penalty": "100만원 이하 과태료",
       "legal_basis": "건설기술 진흥법 제20조",
       "min_employees": 1,
-      "applicable_industries": ["construction"],
-      "required_conditions": ["construction_site"],
-      "notes": ""
+      "applicable_industries": [
+        "construction"
+      ],
+      "required_conditions": [
+        "construction_site"
+      ],
+      "notes": "",
+      "article_no": "20"
     },
     {
       "id": "construction_continuing",
@@ -436,9 +529,14 @@
       "penalty": "100만원 이하 과태료",
       "legal_basis": "건설기술 진흥법 제20조",
       "min_employees": 1,
-      "applicable_industries": ["construction"],
-      "required_conditions": ["construction_site"],
-      "notes": "산안법 교육 이수 시 일부 인정 가능."
+      "applicable_industries": [
+        "construction"
+      ],
+      "required_conditions": [
+        "construction_site"
+      ],
+      "notes": "산안법 교육 이수 시 일부 인정 가능.",
+      "article_no": "20"
     },
     {
       "id": "construction_safety",
@@ -451,9 +549,14 @@
       "penalty": "100만원 이하 과태료",
       "legal_basis": "건설기술 진흥법 제20조",
       "min_employees": 1,
-      "applicable_industries": ["construction"],
-      "required_conditions": ["construction_site"],
-      "notes": ""
+      "applicable_industries": [
+        "construction"
+      ],
+      "required_conditions": [
+        "construction_site"
+      ],
+      "notes": "",
+      "article_no": "20"
     },
     {
       "id": "construction_coordinator",
@@ -466,9 +569,14 @@
       "penalty": "500만원 이하 과태료",
       "legal_basis": "산업안전보건법 제73조",
       "min_employees": 1,
-      "applicable_industries": ["construction"],
-      "required_conditions": ["construction_50"],
-      "notes": "공사금액 50억 이상이고 2개 이상 건설업체가 동일 현장에서 작업 시 필수."
+      "applicable_industries": [
+        "construction"
+      ],
+      "required_conditions": [
+        "construction_50"
+      ],
+      "notes": "공사금액 50억 이상이고 2개 이상 건설업체가 동일 현장에서 작업 시 필수.",
+      "article_no": "73"
     },
     {
       "id": "food_new",
@@ -481,9 +589,14 @@
       "penalty": "1차 20만원, 2차 40만원, 3차 60만원",
       "legal_basis": "식품위생법 제41조",
       "min_employees": 1,
-      "applicable_industries": ["all"],
-      "required_conditions": ["food_business"],
-      "notes": "온라인 교육 가능 (한국식품산업협회, 한국외식업중앙회 등)."
+      "applicable_industries": [
+        "all"
+      ],
+      "required_conditions": [
+        "food_business"
+      ],
+      "notes": "온라인 교육 가능 (한국식품산업협회, 한국외식업중앙회 등).",
+      "article_no": "41"
     },
     {
       "id": "food_regular",
@@ -496,9 +609,14 @@
       "penalty": "1차 20만원, 2차 40만원, 3차 60만원",
       "legal_basis": "식품위생법 제41조",
       "min_employees": 1,
-      "applicable_industries": ["all"],
-      "required_conditions": ["food_business"],
-      "notes": "온라인 교육 가능."
+      "applicable_industries": [
+        "all"
+      ],
+      "required_conditions": [
+        "food_business"
+      ],
+      "notes": "온라인 교육 가능.",
+      "article_no": "41"
     },
     {
       "id": "medical_infection",
@@ -511,9 +629,14 @@
       "penalty": "의료법에 따른 행정처분",
       "legal_basis": "의료법 제47조",
       "min_employees": 1,
-      "applicable_industries": ["healthcare"],
-      "required_conditions": ["medical_facility"],
-      "notes": "질병관리청 위탁사업으로 교육과정 운영."
+      "applicable_industries": [
+        "healthcare"
+      ],
+      "required_conditions": [
+        "medical_facility"
+      ],
+      "notes": "질병관리청 위탁사업으로 교육과정 운영.",
+      "article_no": "47"
     },
     {
       "id": "medical_radiation",
@@ -526,9 +649,14 @@
       "penalty": "의료법에 따른 행정처분",
       "legal_basis": "의료법 제37조",
       "min_employees": 1,
-      "applicable_industries": ["healthcare"],
-      "required_conditions": ["medical_facility"],
-      "notes": "방사선 발생장치를 설치·운영하는 의료기관."
+      "applicable_industries": [
+        "healthcare"
+      ],
+      "required_conditions": [
+        "medical_facility"
+      ],
+      "notes": "방사선 발생장치를 설치·운영하는 의료기관.",
+      "article_no": "37"
     },
     {
       "id": "electrical_manager",
@@ -541,9 +669,14 @@
       "penalty": "300만원 이하 과태료",
       "legal_basis": "전기안전관리법 제22조, 제73조",
       "min_employees": 1,
-      "applicable_industries": ["all"],
-      "required_conditions": ["electrical_work"],
-      "notes": "전기설비 용량 75kW 이상 사업장은 전기안전관리자 선임 필수. 한국전기안전공사 위탁 가능."
+      "applicable_industries": [
+        "all"
+      ],
+      "required_conditions": [
+        "electrical_work"
+      ],
+      "notes": "전기설비 용량 75kW 이상 사업장은 전기안전관리자 선임 필수. 한국전기안전공사 위탁 가능.",
+      "article_no": "22"
     },
     {
       "id": "electrical_worker",
@@ -556,9 +689,14 @@
       "penalty": "300만원 이하 과태료",
       "legal_basis": "전기안전관리법 제73조",
       "min_employees": 1,
-      "applicable_industries": ["all"],
-      "required_conditions": ["electrical_work"],
-      "notes": "전기공사업, 전기설비 유지보수업 종사자."
+      "applicable_industries": [
+        "all"
+      ],
+      "required_conditions": [
+        "electrical_work"
+      ],
+      "notes": "전기공사업, 전기설비 유지보수업 종사자.",
+      "article_no": "73"
     },
     {
       "id": "gas_safety_edu",
@@ -571,9 +709,14 @@
       "penalty": "300만원 이하 과태료",
       "legal_basis": "고압가스 안전관리법 제23조",
       "min_employees": 1,
-      "applicable_industries": ["all"],
-      "required_conditions": ["high_pressure_gas"],
-      "notes": "LPG, CNG, 산소, 질소 등 고압가스 제조·저장·판매·사용 사업장. 가스충전소, 가스배관업 포함."
+      "applicable_industries": [
+        "all"
+      ],
+      "required_conditions": [
+        "high_pressure_gas"
+      ],
+      "notes": "LPG, CNG, 산소, 질소 등 고압가스 제조·저장·판매·사용 사업장. 가스충전소, 가스배관업 포함.",
+      "article_no": "23"
     },
     {
       "id": "elevator_edu",
@@ -586,9 +729,14 @@
       "penalty": "300만원 이하 과태료",
       "legal_basis": "승강기 안전관리법 제29조",
       "min_employees": 1,
-      "applicable_industries": ["all"],
-      "required_conditions": ["elevator_facility"],
-      "notes": "승강기가 설치된 건물의 관리주체. 한국승강기안전공단에서 교육."
+      "applicable_industries": [
+        "all"
+      ],
+      "required_conditions": [
+        "elevator_facility"
+      ],
+      "notes": "승강기가 설치된 건물의 관리주체. 한국승강기안전공단에서 교육.",
+      "article_no": "29"
     },
     {
       "id": "multi_use_safety",
@@ -601,9 +749,14 @@
       "penalty": "300만원 이하 과태료 (1차), 최대 600만원 (3차)",
       "legal_basis": "다중이용업소법 제8조",
       "min_employees": 1,
-      "applicable_industries": ["all"],
-      "required_conditions": ["multi_use"],
-      "notes": "음식점, PC방, 노래방, 학원, 목욕장, 게임장 등 다중이용업소. 소방안전교육과 별도."
+      "applicable_industries": [
+        "all"
+      ],
+      "required_conditions": [
+        "multi_use"
+      ],
+      "notes": "음식점, PC방, 노래방, 학원, 목욕장, 게임장 등 다중이용업소. 소방안전교육과 별도.",
+      "article_no": "8"
     }
   ]
 }

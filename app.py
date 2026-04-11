@@ -10,7 +10,7 @@ app.secret_key = os.environ.get('FLASK_SECRET_KEY', 'dev-secret-key')
 from services.search_service import (
     get_categories, get_conditions, search_educations, get_employee_ranges
 )
-from services.law_api_service import check_amendments, search_law
+from services.law_api_service import check_amendments, search_law, get_article_text
 from services.document_service import generate_pdf, generate_hwpx
 
 
@@ -61,6 +61,17 @@ def api_law_search():
         return jsonify({'error': '검색어를 입력해주세요'}), 400
     return jsonify(search_law(query))
 
+
+
+@app.route('/api/law-article')
+def api_law_article():
+    """법령 조문 원문 조회 API"""
+    mst = request.args.get('mst', '')
+    article_no = request.args.get('article', '')
+    if not mst or not article_no:
+        return jsonify({'error': 'mst와 article 파라미터가 필요합니다'}), 400
+    result = get_article_text(mst, article_no)
+    return jsonify(result)
 
 
 @app.route('/api/download/pdf', methods=['POST'])

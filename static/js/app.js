@@ -330,11 +330,13 @@ function renderResults(data) {
 }
 
 function renderEducationCard(edu) {
+    const cardId = `card-${edu.id}`;
+    const hasApi = edu.law_mst && edu.article_no;
     return `
-        <div class="result-card">
+        <div class="result-card" id="${cardId}">
             <div class="result-card-header">
                 <div class="result-card-title">${edu.name}</div>
-                ${edu.penalty ? `<span class="penalty-tag">⚠ 과태료: ${edu.penalty}</span>` : ''}
+                ${edu.penalty ? `<span class="penalty-tag">과태료: ${edu.penalty}</span>` : ''}
             </div>
             <div class="info-grid">
                 <div class="info-cell">
@@ -362,10 +364,85 @@ function renderEducationCard(edu) {
             ` : ''}
             <div class="result-card-footer">
                 <div class="result-meta">마지막 확인일: ${edu.last_checked || '-'}</div>
-                <a href="${edu.law_url || '#'}" target="_blank" class="btn-law-link">법령 원문 확인 ↗</a>
+                <div class="footer-actions">
+                    ${hasApi ? `
+                        <button class="btn-law-article" onclick="loadArticle('${cardId}', '${edu.law_mst}', '${edu.article_no}')">
+                            <span class="btn-law-article-icon">&#x1F4DC;</span> 제${edu.article_no}조 원문 보기
+                        </button>
+                    ` : ''}
+                    <a href="${edu.law_url || '#'}" target="_blank" class="btn-law-link">법령 전체 보기 ↗</a>
+                </div>
             </div>
+            <div class="article-panel" id="article-${cardId}" style="display:none;"></div>
         </div>
     `;
+}
+
+// ── 법령 조문 원문 조회 ──
+async function loadArticle(cardId, mst, articleNo) {
+    const panel = document.getElementById(`article-${cardId}`);
+    const btn = document.querySelector(`#${cardId} .btn-law-article`);
+
+    // 토글
+    if (panel.style.display !== 'none') {
+        panel.style.display = 'none';
+        btn.classList.remove('active');
+        return;
+    }
+
+    btn.classList.add('active');
+    panel.style.display = 'block';
+    panel.innerHTML = '<div class="article-loading"><span class="loading-spinner"></span> 법제처 API에서 조문을 불러오는 중...</div>';
+
+    try {
+        const res = await fetch(`/api/law-article?mst=${mst}&article=${articleNo}`);
+        const data = await res.json();
+
+        if (data.error && !data.articles) {
+            panel.innerHTML = `<div class="article-error">${data.error}</div>`;
+            return;
+        }
+
+        let html = `
+            <div class="article-header">
+                <div class="article-law-name">${data.law_name}</div>
+                <div class="article-date">시행일: ${formatDate(data.enforcement_date)}</div>
+                <div class="article-source">출처: 법제처 국가법령정보센터 (law.go.kr) API 실시간 조회</div>
+            </div>
+        `;
+
+        if (data.articles) {
+            data.articles.forEach(art => {
+                html += `<div class="article-content">`;
+                html += `<div class="article-title-text">제${art.article_no}조(${art.title})</div>`;
+                html += `<div class="article-body">${escapeHtml(art.content)}</div>`;
+                if (art.paragraphs && art.paragraphs.length > 0) {
+                    html += `<div class="article-paragraphs">`;
+                    art.paragraphs.forEach(p => {
+                        const indent = p.no.startsWith('  ') ? 'paragraph-ho' : 'paragraph-hang';
+                        html += `<div class="${indent}">${escapeHtml(p.text)}</div>`;
+                    });
+                    html += `</div>`;
+                }
+                html += `</div>`;
+            });
+        }
+
+        panel.innerHTML = html;
+    } catch (e) {
+        panel.innerHTML = `<div class="article-error">조문을 불러올 수 없습니다: ${e.message}</div>`;
+    }
+}
+
+function formatDate(dateStr) {
+    if (!dateStr || dateStr.length !== 8) return dateStr || '-';
+    return `${dateStr.slice(0,4)}.${dateStr.slice(4,6)}.${dateStr.slice(6,8)}`;
+}
+
+function escapeHtml(text) {
+    const div = document.createElement('div');
+    div.textContent = text;
+    return div.innerHTML;
 }
 
 // ── Document Download ──

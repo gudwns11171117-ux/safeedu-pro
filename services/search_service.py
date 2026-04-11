@@ -62,6 +62,8 @@ def search_educations(industry_id, employee_count, conditions):
             'law_url': law_info.get('law_url', ''),
             'last_checked': law_info.get('last_checked', ''),
             'last_amendment': law_info.get('last_amendment', ''),
+            'law_mst': law_info.get('law_mst', ''),
+            'article_no': edu.get('article_no', ''),
         })
 
     return results

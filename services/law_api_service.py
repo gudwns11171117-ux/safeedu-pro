@@ -72,6 +72,78 @@ def _parse_law_detail(xml_text):
     }
 
 
+def get_article_text(mst, article_no):
+    """특정 법령의 특정 조문 원문을 API로 가져옴"""
+    try:
+        resp = requests.get(f'{BASE_URL}/lawService.do', params={
+            'OC': get_oc(),
+            'target': 'law',
+            'type': 'XML',
+            'MST': mst,
+        }, timeout=15)
+        resp.raise_for_status()
+        return _parse_article(resp.text, str(article_no))
+    except Exception as e:
+        return {'error': str(e), 'text': ''}
+
+
+def _parse_article(xml_text, article_no):
+    """XML에서 특정 조번호의 조문 내용을 추출"""
+    root = ET.fromstring(xml_text)
+    law_name = root.findtext('.//법령명_한글', '')
+    enforcement_date = root.findtext('.//시행일자', '')
+
+    articles = []
+    for item in root.findall('.//조문단위'):
+        jo_no = item.findtext('조문번호', '').strip()
+        jo_type = item.findtext('조문여부', '').strip()
+        if jo_no == article_no and jo_type == '조문':
+            title = item.findtext('조문제목', '').strip()
+            content = item.findtext('조문내용', '').strip()
+
+            # 항 내용도 수집
+            paragraphs = []
+            for hang in item.findall('.//항'):
+                hang_no = hang.findtext('항번호', '').strip()
+                hang_content = hang.findtext('항내용', '').strip()
+                if hang_content:
+                    paragraphs.append({
+                        'no': hang_no,
+                        'text': hang_content,
+                    })
+                # 호 내용도 수집
+                for ho in hang.findall('.//호'):
+                    ho_no = ho.findtext('호번호', '').strip()
+                    ho_content = ho.findtext('호내용', '').strip()
+                    if ho_content:
+                        paragraphs.append({
+                            'no': f'  {hang_no}-{ho_no}',
+                            'text': ho_content,
+                        })
+
+            articles.append({
+                'article_no': jo_no,
+                'title': title,
+                'content': content,
+                'paragraphs': paragraphs,
+            })
+
+    if not articles:
+        return {
+            'law_name': law_name,
+            'enforcement_date': enforcement_date,
+            'error': f'제{article_no}조를 찾을 수 없습니다.',
+            'text': '',
+        }
+
+    return {
+        'law_name': law_name,
+        'enforcement_date': enforcement_date,
+        'articles': articles,
+        'text': articles[0]['content'] if articles else '',
+    }
+
+
 def check_amendments():
     """DB에 저장된 법령들의 개정 여부를 API로 확인"""
     db_path = os.path.join(DATA_DIR, 'education_db.json')
