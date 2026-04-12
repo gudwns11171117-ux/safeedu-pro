@@ -73,18 +73,24 @@ def _parse_law_detail(xml_text):
 
 
 def get_article_text(mst, article_no):
-    """특정 법령의 특정 조문 원문을 API로 가져옴"""
-    try:
-        resp = requests.get(f'{BASE_URL}/lawService.do', params={
-            'OC': get_oc(),
-            'target': 'law',
-            'type': 'XML',
-            'MST': mst,
-        }, timeout=15)
-        resp.raise_for_status()
-        return _parse_article(resp.text, str(article_no))
-    except Exception as e:
-        return {'error': str(e), 'text': ''}
+    """특정 법령의 특정 조문 원문을 API로 가져옴 (최대 3회 재시도)"""
+    import time
+    last_error = ''
+    for attempt in range(3):
+        try:
+            resp = requests.get(f'{BASE_URL}/lawService.do', params={
+                'OC': get_oc(),
+                'target': 'law',
+                'type': 'XML',
+                'MST': mst,
+            }, timeout=20)
+            resp.raise_for_status()
+            return _parse_article(resp.text, str(article_no))
+        except Exception as e:
+            last_error = str(e)
+            if attempt < 2:
+                time.sleep(1)
+    return {'error': last_error, 'text': ''}
 
 
 def _parse_article(xml_text, article_no):

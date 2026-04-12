@@ -495,11 +495,14 @@ function autoLoadFirstArticle(educations) {
     }
 }
 
-async function loadArticle(cardId, mst, articleNo) {
+async function loadArticle(cardId, mst, articleNo, retryCount) {
     const panel = document.getElementById(`article-${cardId}`);
     const btn = document.querySelector(`#${cardId} .btn-law-article`);
+    const maxRetries = 3;
+    if (retryCount === undefined) retryCount = 0;
 
-    if (panel.style.display !== 'none') {
+    // 토글 (이미 성공적으로 로드된 경우에만)
+    if (panel.style.display !== 'none' && !panel.dataset.loading) {
         panel.style.display = 'none';
         if (btn) btn.classList.remove('active');
         return;
@@ -507,21 +510,38 @@ async function loadArticle(cardId, mst, articleNo) {
 
     if (btn) btn.classList.add('active');
     panel.style.display = 'block';
-    panel.innerHTML = '<div class="article-loading"><span class="loading-spinner"></span> 법제처 API에서 조문을 불러오는 중...</div>';
+    panel.dataset.loading = 'true';
+    panel.innerHTML = `<div class="article-loading"><span class="loading-spinner"></span> 법제처 API에서 조문을 불러오는 중...${retryCount > 0 ? ` (재시도 ${retryCount}/${maxRetries})` : ''}</div>`;
 
     try {
         const res = await fetch(`/api/law-article?mst=${mst}&article=${articleNo}`);
         const data = await res.json();
 
         if (data.error && !data.articles) {
-            panel.innerHTML = `<div class="article-error">${data.error}</div>`;
+            // 서버 에러 시 자동 재시도
+            if (retryCount < maxRetries) {
+                await new Promise(r => setTimeout(r, 1000));
+                return loadArticle(cardId, mst, articleNo, retryCount + 1);
+            }
+            delete panel.dataset.loading;
+            panel.innerHTML = `<div class="article-error">조문을 불러올 수 없습니다. 잠시 후 다시 시도해주세요.</div>`;
             return;
         }
 
+        delete panel.dataset.loading;
+
+        // 법령 원문 페이지 링크
+        const lawPageUrl = `https://www.law.go.kr/법령/${encodeURIComponent(data.law_name)}`;
+
         let html = `
             <div class="article-header">
-                <div class="article-law-name">${data.law_name}</div>
-                <div class="article-date">시행일: ${formatDate(data.enforcement_date)}</div>
+                <div class="article-header-top">
+                    <div>
+                        <div class="article-law-name">${data.law_name}</div>
+                        <div class="article-date">시행일: ${formatDate(data.enforcement_date)}</div>
+                    </div>
+                    <a href="${lawPageUrl}" target="_blank" class="article-link-btn">법령 페이지 열기 ↗</a>
+                </div>
                 <div class="article-source">출처: 법제처 국가법령정보센터 (law.go.kr) API 실시간 조회</div>
             </div>
         `;
@@ -545,7 +565,13 @@ async function loadArticle(cardId, mst, articleNo) {
 
         panel.innerHTML = html;
     } catch (e) {
-        panel.innerHTML = `<div class="article-error">조문을 불러올 수 없습니다: ${e.message}</div>`;
+        // 네트워크 에러 시 자동 재시도
+        if (retryCount < maxRetries) {
+            await new Promise(r => setTimeout(r, 1500));
+            return loadArticle(cardId, mst, articleNo, retryCount + 1);
+        }
+        delete panel.dataset.loading;
+        panel.innerHTML = `<div class="article-error">조문을 불러올 수 없습니다. 잠시 후 다시 시도해주세요.</div>`;
     }
 }
 
