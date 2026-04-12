@@ -218,112 +218,6 @@
       "numeric_conditions": {}
     },
     {
-      "id": "osha_safety_manager",
-      "law_id": "osha",
-      "name": "안전관리자 선임 의무",
-      "target": "사업주",
-      "hours": "선임 후 직무교육 (신규 34시간, 보수 24시간)",
-      "hours_yearly": "선임 시 + 2년마다 보수",
-      "cycle": "선임 시 + 2년마다",
-      "penalty": "미선임 시 500만원 이하 과태료",
-      "legal_basis": "산업안전보건법 제17조, 제32조",
-      "min_employees": 50,
-      "applicable_industries": [
-        "manufacturing",
-        "construction",
-        "mining",
-        "energy"
-      ],
-      "required_conditions": [],
-      "notes": "50인 이상 사업장. 건설업은 공사금액 120억(토목 150억) 이상.",
-      "article_no": "17",
-      "numeric_conditions": {}
-    },
-    {
-      "id": "osha_safety_manager_con",
-      "law_id": "osha",
-      "name": "안전관리자 선임 의무 (건설업 금액 기준)",
-      "target": "건설 사업주",
-      "hours": "선임 후 직무교육 이수",
-      "hours_yearly": "선임 시",
-      "cycle": "상시",
-      "penalty": "미선임 시 500만원 이하 과태료",
-      "legal_basis": "산업안전보건법 제17조, 시행령 별표3",
-      "min_employees": 1,
-      "applicable_industries": [
-        "construction"
-      ],
-      "required_conditions": [
-        "construction_120"
-      ],
-      "notes": "공사금액 120억 이상(토목공사 150억 이상) 건설현장은 사원수 무관하게 안전관리자 선임 필수.",
-      "article_no": "17",
-      "numeric_conditions": {
-        "construction_amount": {
-          "min": 120,
-          "civil_min": 150,
-          "description": "공사금액 120억 이상 (토목 150억 이상)"
-        }
-      }
-    },
-    {
-      "id": "osha_health_manager",
-      "law_id": "osha",
-      "name": "보건관리자 선임 의무",
-      "target": "사업주",
-      "hours": "선임 후 직무교육 (신규 34시간, 보수 24시간)",
-      "hours_yearly": "선임 시 + 2년마다 보수",
-      "cycle": "선임 시 + 2년마다",
-      "penalty": "미선임 시 500만원 이하 과태료",
-      "legal_basis": "산업안전보건법 제18조, 제32조",
-      "min_employees": 50,
-      "applicable_industries": [
-        "all"
-      ],
-      "required_conditions": [],
-      "notes": "50인 이상 사업장. 일부 업종(금융·보험 등)은 300인 이상.",
-      "article_no": "18",
-      "numeric_conditions": {}
-    },
-    {
-      "id": "osha_committee",
-      "law_id": "osha",
-      "name": "산업안전보건위원회 구성·운영",
-      "target": "사업주 + 근로자 대표",
-      "hours": "분기 1회 이상 회의",
-      "hours_yearly": "연 4회 이상",
-      "cycle": "매 분기",
-      "penalty": "500만원 이하 과태료",
-      "legal_basis": "산업안전보건법 제24조",
-      "min_employees": 100,
-      "applicable_industries": [
-        "all"
-      ],
-      "required_conditions": [],
-      "notes": "100인 이상 사업장. 건설업은 공사금액 120억(토목 150억) 이상. 토사·석면 해체는 50억 이상.",
-      "article_no": "24",
-      "numeric_conditions": {}
-    },
-    {
-      "id": "osha_risk_assessment",
-      "law_id": "osha",
-      "name": "위험성평가 실시",
-      "target": "사업주",
-      "hours": "최초 + 수시 + 정기",
-      "hours_yearly": "연 1회 이상 정기평가",
-      "cycle": "최초 + 연 1회 정기 + 수시",
-      "penalty": "미실시 시 과태료 (최대 500만원)",
-      "legal_basis": "산업안전보건법 제36조",
-      "min_employees": 5,
-      "applicable_industries": [
-        "all"
-      ],
-      "required_conditions": [],
-      "notes": "5인 이상 모든 사업장 의무. 사고 발생 시 또는 작업 변경 시 수시평가.",
-      "article_no": "36",
-      "numeric_conditions": {}
-    },
-    {
       "id": "osha_construction_basic_edu",
       "law_id": "osha",
       "name": "건설업 기초안전보건교육",
@@ -342,25 +236,6 @@
       ],
       "notes": "건설업 기초안전보건교육기관에서 이수. 1회 이수하면 타 현장에서도 유효.",
       "article_no": "31",
-      "numeric_conditions": {}
-    },
-    {
-      "id": "serious_duty",
-      "law_id": "serious",
-      "name": "중대재해 예방 안전보건관리체계 구축",
-      "target": "경영책임자 (대표이사 등)",
-      "hours": "안전보건관리체계 수립·이행",
-      "hours_yearly": "상시",
-      "cycle": "상시",
-      "penalty": "사망 시: 1년 이상 징역 또는 10억원 이하 벌금. 부상·질병 시: 7년 이하 징역 또는 1억원 이하 벌금",
-      "legal_basis": "중대재해처벌법 제4조, 제5조",
-      "min_employees": 5,
-      "applicable_industries": [
-        "all"
-      ],
-      "required_conditions": [],
-      "notes": "5인 이상 모든 사업장 적용 (2024.1.27부터). 안전보건 목표·경영방침, 전담조직, 예산, 점검 등 의무.",
-      "article_no": "4",
       "numeric_conditions": {}
     },
     {
@@ -564,32 +439,6 @@
       "notes": "",
       "article_no": "20",
       "numeric_conditions": {}
-    },
-    {
-      "id": "construction_coordinator",
-      "law_id": "osha",
-      "name": "안전보건조정자 선임 (건설업)",
-      "target": "발주자 또는 건설사업관리자",
-      "hours": "선임 후 업무 수행",
-      "hours_yearly": "상시",
-      "cycle": "상시",
-      "penalty": "500만원 이하 과태료",
-      "legal_basis": "산업안전보건법 제73조",
-      "min_employees": 1,
-      "applicable_industries": [
-        "construction"
-      ],
-      "required_conditions": [
-        "construction_50"
-      ],
-      "notes": "공사금액 50억 이상이고 2개 이상 건설업체가 동일 현장에서 작업 시 필수.",
-      "article_no": "73",
-      "numeric_conditions": {
-        "construction_amount": {
-          "min": 50,
-          "description": "공사금액 50억 이상"
-        }
-      }
     },
     {
       "id": "food_new",
