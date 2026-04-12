@@ -40,7 +40,13 @@ async function loadEmployeeRanges() {
     state.employeeRanges = await res.json();
 }
 
-// ── Hero → Search Transition ──
+// ── Home / Hero ──
+function goHome() {
+    document.getElementById('hero-section').classList.remove('hidden');
+    document.getElementById('search-area').classList.add('hidden');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
 function startSearch() {
     document.getElementById('hero-section').classList.add('hidden');
     document.getElementById('search-area').classList.remove('hidden');
