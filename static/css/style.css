@@ -271,42 +271,82 @@ body {
     align-items: center;
 }
 
-.hero-card-stack {
-    position: relative;
-    width: 320px;
-    height: 300px;
+.hero-law-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    width: 380px;
 }
 
-.hero-float-card {
-    position: absolute;
-    background: rgba(255,255,255,0.07);
-    backdrop-filter: blur(10px);
-    border: 1px solid rgba(255,255,255,0.1);
-    border-radius: var(--radius-lg);
-    padding: 16px 24px;
+.hero-law-item {
     display: flex;
     align-items: center;
     gap: 12px;
-    animation: float 6s ease-in-out infinite;
-    transition: transform 0.3s;
+    padding: 14px 16px;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 10px;
+    transition: all 0.3s;
 }
 
-.hero-float-card:hover {
-    transform: scale(1.05);
-    border-color: rgba(255,255,255,0.2);
+.hero-law-item:hover {
+    background: rgba(255,255,255,0.1);
+    border-color: rgba(59,130,246,0.4);
+    transform: translateY(-2px);
 }
 
-.hfc-icon { font-size: 24px; }
-.hfc-text { color: white; font-size: 14px; font-weight: 600; white-space: nowrap; }
+.hero-law-badge {
+    width: 32px;
+    height: 32px;
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 800;
+    color: white;
+    flex-shrink: 0;
+}
 
-.hero-float-card.c1 { top: 10px; left: 20px; animation-delay: 0s; }
-.hero-float-card.c2 { top: 80px; left: 100px; animation-delay: 1.5s; }
-.hero-float-card.c3 { top: 150px; left: 30px; animation-delay: 3s; }
-.hero-float-card.c4 { top: 220px; left: 90px; animation-delay: 4.5s; }
+.hero-law-name {
+    font-size: 13px;
+    font-weight: 700;
+    color: white;
+    line-height: 1.2;
+}
 
-@keyframes float {
-    0%, 100% { transform: translateY(0px); }
-    50% { transform: translateY(-10px); }
+.hero-law-desc {
+    font-size: 11px;
+    color: rgba(255,255,255,0.45);
+    margin-top: 2px;
+}
+
+.hero-api-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 16px;
+    padding: 8px 16px;
+    background: rgba(16,185,129,0.1);
+    border: 1px solid rgba(16,185,129,0.2);
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #6EE7B7;
+}
+
+.hero-api-dot {
+    width: 8px;
+    height: 8px;
+    background: #10B981;
+    border-radius: 50%;
+    animation: pulse-dot 2s ease-in-out infinite;
+}
+
+@keyframes pulse-dot {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
 }
 
 /* ── Main Area ── */
@@ -1183,11 +1223,7 @@ body {
     text-decoration: underline;
 }
 
-.footer-disclaimer {
-    font-size: 12px;
-    color: #475569;
-    font-style: italic;
-}
+/* footer-disclaimer removed */
 
 /* ── Loading Spinner ── */
 .loading-spinner {

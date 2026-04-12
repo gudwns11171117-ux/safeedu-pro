@@ -83,23 +83,53 @@
                 <button class="hero-cta" onclick="startSearch()">검색 시작하기</button>
             </div>
             <div class="hero-visual">
-                <div class="hero-card-stack">
-                    <div class="hero-float-card c1">
-                        <div class="hfc-icon">📋</div>
-                        <div class="hfc-text">산업안전보건법</div>
+                <div class="hero-law-grid">
+                    <div class="hero-law-item">
+                        <div class="hero-law-badge">01</div>
+                        <div class="hero-law-info">
+                            <div class="hero-law-name">산업안전보건법</div>
+                            <div class="hero-law-desc">근로자 안전보건교육</div>
+                        </div>
                     </div>
-                    <div class="hero-float-card c2">
-                        <div class="hfc-icon">🧪</div>
-                        <div class="hfc-text">화학물질관리법</div>
+                    <div class="hero-law-item">
+                        <div class="hero-law-badge">02</div>
+                        <div class="hero-law-info">
+                            <div class="hero-law-name">중대재해처벌법</div>
+                            <div class="hero-law-desc">경영책임자 의무</div>
+                        </div>
                     </div>
-                    <div class="hero-float-card c3">
-                        <div class="hfc-icon">🔥</div>
-                        <div class="hfc-text">화재예방법</div>
+                    <div class="hero-law-item">
+                        <div class="hero-law-badge">03</div>
+                        <div class="hero-law-info">
+                            <div class="hero-law-name">화학물질관리법</div>
+                            <div class="hero-law-desc">유해화학물질 안전교육</div>
+                        </div>
                     </div>
-                    <div class="hero-float-card c4">
-                        <div class="hfc-icon">🏗️</div>
-                        <div class="hfc-text">건설기술진흥법</div>
+                    <div class="hero-law-item">
+                        <div class="hero-law-badge">04</div>
+                        <div class="hero-law-info">
+                            <div class="hero-law-name">화재예방법</div>
+                            <div class="hero-law-desc">소방안전관리자 교육</div>
+                        </div>
                     </div>
+                    <div class="hero-law-item">
+                        <div class="hero-law-badge">05</div>
+                        <div class="hero-law-info">
+                            <div class="hero-law-name">건설기술진흥법</div>
+                            <div class="hero-law-desc">건설기술인 교육</div>
+                        </div>
+                    </div>
+                    <div class="hero-law-item">
+                        <div class="hero-law-badge">06</div>
+                        <div class="hero-law-info">
+                            <div class="hero-law-name">전기안전관리법</div>
+                            <div class="hero-law-desc">전기안전관리자 교육</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="hero-api-badge">
+                    <span class="hero-api-dot"></span>
+                    법제처 Open API 실시간 연동
                 </div>
             </div>
         </div>
@@ -281,15 +311,14 @@
     <footer class="site-footer">
         <div class="footer-inner">
             <div class="footer-left">
-                <div class="footer-logo">SafeEdu Pro</div>
-                <p class="footer-copy">본 시스템의 정보는 참고용이며, 정확한 법령 내용은 국가법령정보센터에서 반드시 확인하시기 바랍니다.</p>
+                <div class="footer-logo">SafeEdu <span style="color:var(--primary-light);">Pro</span></div>
+                <p class="footer-copy">업종별 법정 안전교육 검색 시스템</p>
             </div>
             <div class="footer-right">
                 <div class="footer-meta">
-                    <span>데이터 기준일: <strong id="footer-date">2026-04-10</strong></span>
-                    <span>법령 출처: <a href="https://www.law.go.kr" target="_blank">law.go.kr</a></span>
+                    <span>법령 데이터: <a href="https://www.law.go.kr" target="_blank">국가법령정보센터</a></span>
+                    <span>법제처 Open API 연동</span>
                 </div>
-                <p class="footer-disclaimer">법령 개정 시 내용이 변경될 수 있습니다. 법적 효력이 있는 정보가 아닙니다.</p>
             </div>
         </div>
     </footer>
