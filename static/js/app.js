@@ -429,7 +429,7 @@ function renderResults(data) {
         </div>
     `).join('');
 
-    autoLoadFirstArticle(data.educations);
+    // 원문은 사용자가 버튼 클릭 시에만 로드
 }
 
 function renderEducationCard(edu) {
