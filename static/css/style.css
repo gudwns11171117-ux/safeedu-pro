@@ -271,82 +271,105 @@ body {
     align-items: center;
 }
 
-.hero-law-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 10px;
-    width: 380px;
+/* ── Hero Panel (터미널 스타일) ── */
+.hero-panel {
+    width: 360px;
+    background: #0D1117;
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.5);
 }
 
-.hero-law-item {
+.hero-panel-header {
     display: flex;
     align-items: center;
-    gap: 12px;
-    padding: 14px 16px;
-    background: rgba(255,255,255,0.05);
-    border: 1px solid rgba(255,255,255,0.08);
-    border-radius: 10px;
-    transition: all 0.3s;
+    gap: 6px;
+    padding: 12px 16px;
+    background: rgba(255,255,255,0.04);
+    border-bottom: 1px solid rgba(255,255,255,0.06);
 }
 
-.hero-law-item:hover {
-    background: rgba(255,255,255,0.1);
-    border-color: rgba(59,130,246,0.4);
-    transform: translateY(-2px);
+.hero-panel-dot {
+    width: 10px; height: 10px; border-radius: 50%;
+}
+.hero-panel-dot.red { background: #FF5F57; }
+.hero-panel-dot.yellow { background: #FFBD2E; }
+.hero-panel-dot.green { background: #28C840; }
+
+.hero-panel-title {
+    margin-left: 8px;
+    font-size: 12px;
+    font-weight: 500;
+    color: rgba(255,255,255,0.4);
+    letter-spacing: 0.03em;
 }
 
-.hero-law-badge {
-    width: 32px;
-    height: 32px;
-    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
-    border-radius: 8px;
+.hero-panel-body {
+    padding: 6px 0;
+}
+
+.hero-law-row {
     display: flex;
     align-items: center;
-    justify-content: center;
+    padding: 10px 20px;
+    transition: background 0.2s;
+}
+
+.hero-law-row:hover {
+    background: rgba(59,130,246,0.08);
+}
+
+.hero-law-num {
+    width: 28px;
     font-size: 11px;
-    font-weight: 800;
-    color: white;
-    flex-shrink: 0;
+    font-weight: 700;
+    color: var(--primary-light);
+    font-family: 'Courier New', monospace;
 }
 
 .hero-law-name {
-    font-size: 13px;
-    font-weight: 700;
-    color: white;
-    line-height: 1.2;
+    flex: 1;
+    font-size: 14px;
+    font-weight: 600;
+    color: rgba(255,255,255,0.9);
 }
 
-.hero-law-desc {
-    font-size: 11px;
-    color: rgba(255,255,255,0.45);
-    margin-top: 2px;
-}
-
-.hero-api-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    margin-top: 16px;
-    padding: 8px 16px;
-    background: rgba(16,185,129,0.1);
-    border: 1px solid rgba(16,185,129,0.2);
-    border-radius: 20px;
-    font-size: 12px;
+.hero-law-tag {
+    font-size: 10px;
     font-weight: 600;
     color: #6EE7B7;
+    background: rgba(16,185,129,0.12);
+    padding: 2px 8px;
+    border-radius: 4px;
+    letter-spacing: 0.05em;
+}
+
+.hero-panel-footer {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 20px;
+    border-top: 1px solid rgba(255,255,255,0.06);
+    font-size: 11px;
+    font-weight: 500;
+    color: rgba(255,255,255,0.35);
 }
 
 .hero-api-dot {
-    width: 8px;
-    height: 8px;
+    width: 7px; height: 7px;
     background: #10B981;
     border-radius: 50%;
     animation: pulse-dot 2s ease-in-out infinite;
 }
 
 @keyframes pulse-dot {
-    0%, 100% { opacity: 1; }
-    50% { opacity: 0.4; }
+    0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(16,185,129,0.4); }
+    50% { opacity: 0.6; box-shadow: 0 0 0 4px rgba(16,185,129,0); }
+}
+
+@media (max-width: 900px) {
+    .hero-panel { width: 100%; max-width: 360px; }
 }
 
 /* ── Main Area ── */
